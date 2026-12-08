@@ -23,7 +23,7 @@ function update(){
  $('cfRow').innerHTML='<th scope="row">Dòng tiền ròng</th>'+r.cf.map(v=>`<td>${number(v)}</td>`).join('');
  $('cumRow').innerHTML='<th scope="row">Lũy kế</th>'+r.cumulative.map(v=>`<td>${number(v)}</td>`).join('');
  const original=Math.abs(alpha-data.scenarios[name].attribution_rate)<1e-9,tag=original?`Kịch bản ${name.toLowerCase()}`:`Tùy chỉnh từ ${name.toLowerCase()}, quy kết ${number(alpha*100,0)}%`;
- $('scenarioDecision').textContent=tag+': '+(r.npv3<0?'chưa đạt điều kiện NPV 3 năm không âm. Cần xác nhận dữ liệu hoặc điều chỉnh phạm vi đầu tư.':'NPV 3 năm không âm theo giả định. Vẫn cần kiểm chứng lợi ích, báo giá và các cổng nghiệm thu.');$('scenarioDecision').className='model-decision'+(r.npv3>=0?' positive':'');
+ $('scenarioDecision').textContent=tag+': '+(r.npv3<0?'NPV 3 năm âm; chưa đạt tiêu chí tài chính.':'NPV 3 năm không âm; đạt ngưỡng tài chính theo bộ giả định đang xét.');$('scenarioDecision').className='model-decision'+(r.npv3>=0?' positive':'');
  $('npv5Note').textContent=`Với lựa chọn hiện tại, NPV 5 năm = ${number(r.npv5)} triệu VND. ROI cộng dồn 3 năm trên đầu tư ban đầu = ${number(r.roi3*100)}%. Hoàn vốn đơn giản không chiết khấu khác với NPV.`;
  drawCashflow(r);
 }
@@ -31,7 +31,7 @@ $('alpha').addEventListener('input',update);$('scenario').addEventListener('chan
 function showRecall(){
  const selected=$('sourceLot').value,source=trace.inputs.find(x=>x.id===selected),recall=window.traceFromSource(trace,selected),lots=recall.lots,qty=recall.quantity_kg,balance=trace.inputs.reduce((a,l)=>a+l.quantity_kg,0)-trace.finished_lots.reduce((a,l)=>a+l.quantity_kg,0)-trace.byproduct_kg-trace.loss_kg;
  $('recallSource').innerHTML=`${esc(selected)}<small>${number(source.quantity_kg,0)} kg đầu vào trong mẻ chung</small>`;
- $('recallSummary').innerHTML=`<p><strong>Phạm vi cần xác minh: ${number(qty,0)} kg thành phẩm</strong></p><p>${lots.length} lô thành phẩm, ${recall.customer_ids.length} khách nhận. Chênh lệch cân bằng: ${number(balance,0)} kg.</p><p>Đây là phạm vi liên quan theo genealogy, chưa phải số lượng đã thu hồi.</p>`;
+ $('recallSummary').innerHTML=`<p><strong>Phạm vi cần xác minh: ${number(qty,0)} kg thành phẩm</strong></p><p>${lots.length} lô thành phẩm, ${recall.customer_ids.length} khách nhận. Chênh lệch cân bằng: ${number(balance,0)} kg.</p><p>Phạm vi liên quan theo quan hệ lô; khối lượng thu hồi được đối soát riêng.</p>`;
  $('recallRows').innerHTML='<table class="data-table"><thead><tr><th>Khách nhận</th><th>Lô thành phẩm</th><th>Khối lượng kg</th></tr></thead><tbody>'+recall.deliveries.map(v=>`<tr><td>${esc(v.customer_id)}</td><td>${esc(v.lot_id)}</td><td>${number(v.quantity_kg,0)}</td></tr>`).join('')+'</tbody></table>';
 }
 $('sourceLot').addEventListener('change',showRecall);update();showRecall();

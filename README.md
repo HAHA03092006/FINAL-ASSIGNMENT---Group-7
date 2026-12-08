@@ -2,11 +2,11 @@
 
 **Final Assignment E-logistics · Nhóm 7 · V4 · 08/12/2026**
 
-Phụ lục học thuật cho đề tài thiết kế E-logistics tích hợp của doanh nghiệp chế biến tôm IQF xuất khẩu từ Việt Nam sang Hoa Kỳ. Mekong Shrimp Foods (MSF) là doanh nghiệp giả định; dữ liệu SIM, giá và mức cải thiện là giả định nghiên cứu. Đây là nguyên mẫu website và mô hình phân tích, chưa phải hệ thống vận hành doanh nghiệp.
+Website phụ lục cho đề tài E-logistics tích hợp trong chuỗi cung ứng tôm IQF Việt Nam – Hoa Kỳ. Dự án kết hợp báo cáo nghiên cứu, mô hình tài chính, truy xuất lô và quy trình xử lý chuỗi lạnh. Tình huống sử dụng doanh nghiệp giả định Mekong Shrimp Foods (MSF); cơ sở dữ liệu và giả định được trình bày trong báo cáo.
 
 **Website:** https://haha03092006.github.io/FINAL-ASSIGNMENT---Group-7/
 
-## Có gì trong dự án?
+## Chức năng
 
 - Mô hình tài chính: so sánh ba kịch bản, điều chỉnh hệ số quy kết giảm tổn thất, xem NPV và dòng tiền.
 - Truy xuất lô: đi từ SIM-UP-A hoặc SIM-UP-B qua mẻ chung, hai lô thành phẩm và hai khách nhận.
@@ -15,7 +15,7 @@ Phụ lục học thuật cho đề tài thiết kế E-logistics tích hợp c�
 - Báo cáo toàn văn, 36 chú thích nguồn, 5 công thức MathML, sơ đồ, bảng tính, OpenAPI và BPMN.
 - Tìm kiếm tiếng Việt có/không dấu, điều hướng bàn phím, bố cục đáp ứng và tài nguyên cục bộ.
 
-## Kết quả cần hiểu đúng
+## Kết quả phân tích
 
 | Chỉ tiêu phương án đầy đủ | Giả định cơ sở |
 | --- | ---: |
@@ -27,7 +27,7 @@ Phụ lục học thuật cho đề tài thiết kế E-logistics tích hợp c�
 | NPV 5 năm tại 12% | −419,82 triệu đồng |
 | Hoàn vốn đơn giản từ t0 | 51,95 tháng |
 
-Tháng 1–6 chưa ghi nhận lợi ích nhưng vẫn trả OPEX. Kết luận cơ sở là **chưa phê duyệt mở rộng toàn bộ**. Chi phí thử nghiệm 198 triệu đồng được đánh giá riêng; không dùng kết quả giả lập từ 5 lô để chứng minh ROI hoặc giảm tổn thất cả năm. Nếu triển khai tiếp, cần đối chiếu phần có thể tái sử dụng và chi phí còn lại để tránh tính trùng.
+Dòng tiền tính đủ OPEX trong sáu tháng đầu và bắt đầu ghi nhận lợi ích từ tháng thứ bảy. Với NPV cơ sở âm, nhóm đề xuất thử nghiệm 5 container trước khi đánh giá mở rộng. Ngân sách thử nghiệm 198 triệu đồng được lập riêng để kiểm tra quy trình và chất lượng dữ liệu. Phương án mở rộng sử dụng báo giá, dữ liệu lợi ích và chi phí còn phải chi sau thử nghiệm.
 
 ## Chạy tại máy
 
@@ -58,7 +58,7 @@ Sau đó mở `http://localhost:8000`. Có thể thay Python bằng bất kỳ m
 | `tests` | Kiểm tra số học, sự kiện giao diện và cấu trúc tĩnh |
 | `DESIGN.md` | Tham khảo template, quyết định UX/UI và phạm vi đánh giá |
 
-API `/v1` mô tả một hợp đồng thiết kế. Không có backend thực thi hoặc kết nối trực tiếp Odoo, Cargoo hay thiết bị trong website. Các tệp kỹ thuật có `v3` trong tên được giữ nguyên khi hợp đồng và schema chưa thay đổi; phiên bản bộ hồ sơ là V4.
+Website thực hiện tính toán và truy xuất bằng JavaScript với bộ dữ liệu kèm theo. Backend nghiệp vụ, kết nối Odoo/Cargoo và thiết bị được mô tả trong đặc tả OpenAPI `/v1` và BPMN. Các tệp kỹ thuật có `v3` trong tên giữ phiên bản hợp đồng/schema; phiên bản bộ hồ sơ là V4.
 
 ## Kiểm tra
 
@@ -71,11 +71,11 @@ node tests/navigation.test.cjs
 node tests/static.test.cjs
 ```
 
-Kiểm tra mô hình đối chiếu với dữ liệu nguồn đầy đủ; kiểm tra giao diện dùng DOM mô phỏng để xác nhận sự kiện, tìm kiếm, menu và phân nhánh. Kiểm tra tĩnh rà liên kết, ID, công thức, chú thích và chín cặp màu chữ/nền. Các kiểm tra này không tự chứng minh tuân thủ toàn bộ WCAG hoặc thay việc mở trang trên trình duyệt thật.
+Bốn bộ kiểm tra bao quát phép tính với dữ liệu nguồn, sự kiện giao diện bằng DOM mô phỏng, điều hướng và liên kết nội bộ. Kiểm tra tĩnh đối chiếu ID, công thức, chú thích và chín cặp màu chữ/nền.
 
-Trang phát triển [`tests/responsive-preview.html`](tests/responsive-preview.html) đặt website thật trong iframe cố định 360/768/1280 px, cho phép chuyển giữa tổng quan và báo cáo, đồng thời hiển thị viewport và scrollWidth để kiểm tra cuộn ngang. Mở cùng website qua HTTP hoặc GitHub Pages. Đây là kiểm tra viewport bằng trình duyệt, chưa thay cho thử trên thiết bị cảm ứng thật.
+Trang kiểm tra [`tests/responsive-preview.html`](tests/responsive-preview.html) hiển thị website trong iframe 360/768/1280 CSS px, có lựa chọn trang tổng quan/báo cáo và số đo viewport/scrollWidth. Trang hoạt động qua HTTP hoặc GitHub Pages.
 
-Đối chiếu trên trình duyệt: mở ở 360 px, 768 px và 1440 px; thử Tab/Shift+Tab/Enter/Esc, menu di động, tra cứu không dấu, ba kịch bản, bốn nhánh chuỗi lạnh và tải tài liệu. Xác nhận không cuộn ngang toàn trang; bảng lớn được phép cuộn trong khung riêng. Trạng thái kiểm tra thực tế cần ghi theo lần chạy, không suy từ mã nguồn.
+Phạm vi kiểm tra trình duyệt gồm bố cục ở 360/768/1280 CSS px, menu di động, tìm kiếm không dấu, ba kịch bản tài chính, bốn nhánh chuỗi lạnh và mở báo cáo PDF. Bảng rộng cuộn trong vùng riêng và hỗ trợ phím mũi tên. Kiểm thử này sử dụng trình duyệt và iframe theo chiều rộng; đánh giá trên thiết bị cảm ứng thực và kiểm toán WCAG nằm ngoài phạm vi lần kiểm tra.
 
 ## Triển khai GitHub Pages
 
@@ -86,5 +86,3 @@ Chỉ công khai mã nguồn website cùng tài liệu trong `technical`. Bảng
 ## Thiết kế và quyền sử dụng
 
 Tham khảo cấu trúc của [Logis — BootstrapMade](https://bootstrapmade.com/logis-bootstrap-logistics-website-template/) và [Logistics — Colorlib](https://colorlib.com/wp/template/logistics/). Mã giao diện và minh họa tuyến trong dự án được viết riêng; không sao chép mã thương mại, ảnh demo hoặc tài nguyên trả phí của các template. Các nguồn nghiên cứu giữ quyền của tác giả gốc và được dẫn trong báo cáo. Kho mã chưa kèm giấy phép mở; việc đặt công khai không tự cấp quyền tái phân phối toàn bộ tài liệu bên thứ ba.
-
-Khi dùng dự án trong CV, có thể mô tả phần công việc thực tế đã thực hiện, quyết định thiết kế và các phép kiểm tra đã chạy. Không mô tả nguyên mẫu này là hệ thống đã triển khai tại doanh nghiệp hoặc bằng chứng về hiệu quả vận hành thực tế.

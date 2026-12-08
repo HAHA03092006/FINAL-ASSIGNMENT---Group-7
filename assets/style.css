@@ -18,3 +18,10 @@
 .formula{max-width:100%;overflow-x:auto;padding-bottom:6px}.report-body a{overflow-wrap:anywhere}.table-scroll:focus-visible{outline:3px solid #ac4a06;outline-offset:4px}.noscript-note{padding-block:18px;color:var(--rust)}
 /* Use one anchor offset so sticky navigation does not double the gap. */
 html{scroll-padding-top:0}.section,main{scroll-margin-top:110px}@media(max-width:650px){.section,main{scroll-margin-top:150px}}
+
+/* Scoped spacing and methodology for the public overview. */
+#controls .controls-followup{margin-top:32px}
+#sources .method-note{max-width:1000px;margin:0 0 28px;padding:0 0 20px;border-bottom:1px solid var(--line)}
+#sources .method-note h3{margin:0 0 12px}
+#sources .method-note p{margin:0}
+@media(max-width:650px){#controls .controls-followup{margin-top:24px}}
