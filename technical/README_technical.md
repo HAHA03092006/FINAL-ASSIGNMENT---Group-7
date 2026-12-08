@@ -19,4 +19,4 @@ Kiểm tra đã thực hiện: YAML đọc được, đủ 8 paths, các tham ch
 
 Sự kiện mẫu dùng measurement_type=container_air và quality_flag=VALIDATED_SCHEMA. Hai giá trị này không xác nhận nhiệt độ tâm sản phẩm hoặc an toàn thực phẩm. Quyết định giữ/giải phóng lô phải do QA có thẩm quyền dựa trên hồ sơ và phép đo phù hợp. Các đầu vào carbon và số liệu vận hành/tài chính trong bài là giả định được nêu rõ, cần thay bằng dữ liệu đo và báo giá khi triển khai thực tế.
 
-Lưu ý phiên bản web: một số bản vẽ SVG được trình bày dạng lược đồ; tệp gốc đầy đủ (BPMN, OpenAPI, PDF, Excel và ảnh) nằm trong gói mã nguồn của nhóm.
+Lưu ý phiên bản web: một số bản vẽ SVG được trình bày dạng lược đồ; OpenAPI và BPMN gốc có trong repository. Bản PDF, Excel và ảnh gốc nằm trong gói mã nguồn của nhóm.

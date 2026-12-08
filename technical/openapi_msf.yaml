@@ -1,0 +1,793 @@
+openapi: 3.0.3
+info:
+  title: MSF E-logistics Integration API – Design Proposal
+  version: 1.0.0
+  description: Phụ lục kỹ thuật FINAL ASSIGNMENT nhóm 7. Tất cả endpoints là thiết kế minh họa của MSF, không phải
+    API công khai của Odoo/Cargoo/Tive/FDA/CBP và chưa được triển khai. Giữ idempotency tối thiểu theo vòng đời
+    nghiệp vụ và yêu cầu lưu hồ sơ; các mốc SLA là mục tiêu pilot.
+servers:
+- url: https://api.msf.example/v1
+  description: Reserved example domain; non-operational
+paths:
+  /orders:
+    post:
+      summary: Tạo/cập nhật đơn hàng theo buyer PO và version
+      operationId: submitOrder
+      security:
+      - oauth2:
+        - integration:write
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Order'
+      responses:
+        '202':
+          description: Accepted to durable processing queue; does not mean shipment released.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Receipt'
+        '400': &id001
+          description: Malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401': &id002
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403': &id003
+          description: Insufficient permission / ABAC denial
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409': &id004
+          description: Duplicate key with different content, QA hold, missing legal gate, or version conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422': &id005
+          description: Schema/business validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429': &id006
+          description: Rate limit; honor Retry-After
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503': &id007
+          description: Temporary dependency error; idempotent retry
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /lots/transformations:
+    post:
+      summary: Ghi quan hệ chuyển hóa lô và cân bằng khối lượng
+      operationId: captureTransformation
+      security:
+      - oauth2:
+        - integration:write
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Transformation'
+      responses:
+        '202':
+          description: Accepted to durable processing queue; does not mean shipment released.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Receipt'
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '409': *id004
+        '422': *id005
+        '429': *id006
+        '503': *id007
+  /shipments:
+    post:
+      summary: Tạo lệnh vận tải từ lô đủ điều kiện
+      operationId: createShipment
+      security:
+      - oauth2:
+        - integration:write
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Shipment'
+      responses:
+        '202':
+          description: Accepted to durable processing queue; does not mean shipment released.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Receipt'
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '409': *id004
+        '422': *id005
+        '429': *id006
+        '503': *id007
+  /transport-events:
+    post:
+      summary: Nhận sự kiện vận tải đã chuẩn hóa từ adapter
+      operationId: captureTransportEvent
+      security:
+      - oauth2:
+        - integration:write
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransportEvent'
+      responses:
+        '202':
+          description: Accepted to durable processing queue; does not mean shipment released.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Receipt'
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '409': *id004
+        '422': *id005
+        '429': *id006
+        '503': *id007
+  /telemetry/batches:
+    post:
+      summary: Nhận lô dữ liệu sensor; giữ timestamp gốc
+      operationId: captureTelemetryBatch
+      security:
+      - oauth2:
+        - integration:write
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TelemetryBatch'
+      responses:
+        '202':
+          description: Accepted to durable processing queue; does not mean shipment released.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Receipt'
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '409': *id004
+        '422': *id005
+        '429': *id006
+        '503': *id007
+  /quality/decisions:
+    post:
+      summary: Phê duyệt QA, khóa hoặc mở lô theo thẩm quyền
+      operationId: approveQualityDecision
+      security:
+      - qaUserBearer: []
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QualityDecision'
+      responses:
+        '202':
+          description: Accepted to durable processing queue; does not mean shipment released.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Receipt'
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '409': *id004
+        '422': *id005
+        '429': *id006
+        '503': *id007
+  /documents/manifests:
+    post:
+      summary: Gửi danh mục chứng từ, trạng thái và kiểm soát giấy gốc
+      operationId: submitDocumentManifest
+      security:
+      - oauth2:
+        - integration:write
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Manifest'
+      responses:
+        '202':
+          description: Accepted to durable processing queue; does not mean shipment released.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Receipt'
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '409': *id004
+        '422': *id005
+        '429': *id006
+        '503': *id007
+  /traceability/lots/{lot_id}:
+    get:
+      summary: Tra cứu đồ thị lô theo phạm vi khách hàng và quyền QA
+      operationId: getLotTraceability
+      security:
+      - oauth2:
+        - traceability:read
+      parameters:
+      - name: lot_id
+        in: path
+        required: true
+        schema: &id008
+          type: string
+          description: Mã nội bộ/đối tác đã ánh xạ; không chứa bí mật.
+          minLength: 1
+          maxLength: 128
+      - name: direction
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - upstream
+          - downstream
+          - both
+          default: both
+      responses:
+        '200':
+          description: Authorized subset of lot genealogy.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TraceabilityGraph'
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '409': *id004
+        '422': *id005
+        '429': *id006
+        '503': *id007
+components:
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      description: Thiết kế IdP minh họa. Integration service dùng client_credentials; quality approval yêu cầu
+        user identity được ủy quyền. Không có endpoint vận hành thật.
+      flows:
+        clientCredentials:
+          tokenUrl: https://identity.msf.example/oauth/token
+          scopes:
+            integration:write: Gửi dữ liệu nghiệp vụ
+            traceability:read: Đọc truy xuất theo phạm vi được cấp
+    qaUserBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT người QA đã đăng nhập; role/subject kiểm chứng server-side, không chỉ đọc payload.
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: Khóa ổn định theo nghiệp vụ; replay cùng key và body trả cùng operation. Cùng key/body khác trả409.
+        Không tự tạo key mới khi retry.
+      schema:
+        type: string
+        description: ''
+        minLength: 8
+        maxLength: 128
+  schemas:
+    Receipt:
+      type: object
+      additionalProperties: false
+      properties:
+        operation_id: *id008
+        status:
+          type: string
+          description: ''
+          enum:
+          - ACCEPTED
+          - COMPLETED
+        resource_id: *id008
+      required:
+      - operation_id
+      - status
+    Error:
+      type: object
+      additionalProperties: false
+      properties:
+        code:
+          type: string
+          description: ''
+        message:
+          type: string
+          description: ''
+        correlation_id: *id008
+        field_errors:
+          type: array
+          minItems: 0
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              field:
+                type: string
+                description: ''
+              reason:
+                type: string
+                description: ''
+            required:
+            - field
+            - reason
+      required:
+      - code
+      - message
+      - correlation_id
+    LotQuantity:
+      type: object
+      additionalProperties: false
+      properties:
+        lot_id: *id008
+        quantity_kg: &id009
+          type: number
+          minimum: 1.0e-06
+          description: 'Khối lượng dương tính theo net sản phẩm. Unit: kg'
+      required:
+      - lot_id
+      - quantity_kg
+    Order:
+      type: object
+      additionalProperties: false
+      properties:
+        order_id: *id008
+        buyer_po: *id008
+        version:
+          type: integer
+          minimum: 1
+        customer_id: *id008
+        lines:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              sku: *id008
+              quantity_kg: *id009
+            required:
+            - sku
+            - quantity_kg
+        requested_delivery_at: &id010
+          type: string
+          description: UTC RFC3339 / ISO8601; không thay observed_at bằng received_at.
+          format: date-time
+        min_remaining_days:
+          type: integer
+          minimum: 0
+        incoterm:
+          type: string
+          description: Ví dụ FCA; phải có named_place và phiên bản Incoterms trong điều khoản.
+        named_place:
+          type: string
+          description: ''
+      required:
+      - order_id
+      - buyer_po
+      - version
+      - customer_id
+      - lines
+      - requested_delivery_at
+      - min_remaining_days
+      - incoterm
+      - named_place
+    Transformation:
+      type: object
+      additionalProperties: false
+      properties:
+        transformation_id: *id008
+        input_lots:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/LotQuantity'
+        output_lots:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/LotQuantity'
+        byproduct_kg:
+          type: number
+          minimum: 0
+          description: ' Unit: kg'
+        waste_kg:
+          type: number
+          minimum: 0
+          description: ' Unit: kg'
+        added_glaze_kg:
+          type: number
+          minimum: 0
+          description: 'Nước mạ băng tách riêng; không cộng vào net shrimp output. Unit: kg'
+        occurred_at: *id010
+        location_id: *id008
+        production_order_id: *id008
+      required:
+      - transformation_id
+      - input_lots
+      - output_lots
+      - byproduct_kg
+      - waste_kg
+      - added_glaze_kg
+      - occurred_at
+      - location_id
+      - production_order_id
+      description: Cân bằng khối lượng theo basis net shrimp đã thỏa thuận; kiểm tra yield, nước, phụ phẩm và sai
+        số cân. Đây là API MSF, không tự nhận tương đương EPCIS schema.
+    Shipment:
+      type: object
+      additionalProperties: false
+      properties:
+        shipment_id: *id008
+        order_ids:
+          type: array
+          minItems: 1
+          items: *id008
+        lot_allocations:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/LotQuantity'
+        origin_id: *id008
+        destination_id: *id008
+        ready_at: *id010
+        product_spec_max_c:
+          type: number
+        reefer_setpoint_c:
+          type: number
+        sensor_ids:
+          type: array
+          minItems: 1
+          items: *id008
+        container_id:
+          type: string
+          description: Có thể bổ sung sau booking; container identifier theo carrier.
+      required:
+      - shipment_id
+      - order_ids
+      - lot_allocations
+      - origin_id
+      - destination_id
+      - ready_at
+      - product_spec_max_c
+      - reefer_setpoint_c
+      description: Chỉ cho phép lô QA_RELEASED. Trong case giả định product_spec_max_c=-18 và setpoint=-20, cần
+        thẩm định.
+    TransportEvent:
+      type: object
+      additionalProperties: false
+      properties:
+        event_id: *id008
+        shipment_id: *id008
+        container_id: *id008
+        source_system: *id008
+        event_type:
+          type: string
+          description: ''
+          enum:
+          - BOOKING_CONFIRMED
+          - GATE_IN
+          - LOADED
+          - DEPARTED
+          - ARRIVED
+          - DISCHARGED
+          - CUSTOMS_HOLD
+          - CUSTOMS_RELEASE
+          - POD
+          - ETA_UPDATED
+        occurred_at: *id010
+        received_at: *id010
+        eta: *id010
+        source_reference:
+          type: string
+          description: ''
+      required:
+      - event_id
+      - shipment_id
+      - source_system
+      - event_type
+      - occurred_at
+      - received_at
+    TelemetryEvent:
+      type: object
+      additionalProperties: false
+      properties:
+        event_id: *id008
+        schema_version:
+          type: string
+          description: ''
+          enum:
+          - '1.0'
+        source_system: *id008
+        shipment_id: *id008
+        sensor_id: *id008
+        sequence:
+          type: integer
+          minimum: 0
+        observed_at: *id010
+        received_at: *id010
+        measurement_type:
+          type: string
+          description: ''
+          enum:
+          - container_air
+          - product_simulant
+          - product_probe
+        temperature_c:
+          type: number
+          minimum: -100
+          maximum: 100
+        unit:
+          type: string
+          description: ''
+          enum:
+          - CEL
+        calibration_id: *id008
+        connectivity_status:
+          type: string
+          description: ''
+          enum:
+          - LIVE
+          - BACKFILLED
+          - PASSIVE_DOWNLOAD
+        quality_flag:
+          type: string
+          description: ''
+          enum:
+          - VALIDATED_SCHEMA
+          - SUSPECT
+          - CALIBRATION_EXPIRED
+      required:
+      - event_id
+      - schema_version
+      - source_system
+      - shipment_id
+      - sensor_id
+      - sequence
+      - observed_at
+      - received_at
+      - measurement_type
+      - temperature_c
+      - unit
+      - calibration_id
+      - connectivity_status
+      - quality_flag
+      description: VALIDATED_SCHEMA không đồng nghĩa hàng an toàn. Nhiệt độ không khí không tự quyết định release/reject.
+        Khoảng kiểm tra sensor range theo device master.
+    TelemetryBatch:
+      type: object
+      additionalProperties: false
+      properties:
+        batch_id: *id008
+        events:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/TelemetryEvent'
+      required:
+      - batch_id
+      - events
+    QualityDecision:
+      type: object
+      additionalProperties: false
+      properties:
+        decision_id: *id008
+        shipment_id: *id008
+        affected_lot_ids:
+          type: array
+          minItems: 1
+          items: *id008
+        disposition:
+          type: string
+          description: ''
+          enum:
+          - HOLD
+          - RELEASE
+          - REWORK
+          - REJECT
+        reason:
+          type: string
+          description: ''
+          minLength: 10
+        evidence_document_ids:
+          type: array
+          minItems: 1
+          items: *id008
+        approver_user_id: *id008
+        decided_at: *id010
+        expected_version:
+          type: integer
+          minimum: 1
+      required:
+      - decision_id
+      - affected_lot_ids
+      - disposition
+      - reason
+      - evidence_document_ids
+      - approver_user_id
+      - decided_at
+      - expected_version
+      description: Chỉ người QA được ủy quyền; approver_user_id phải khớp danh tính xác thực/ủy quyền hợp lệ. Không
+        nhận approver giả từ payload dịch vụ.
+    ManifestDocument:
+      type: object
+      additionalProperties: false
+      properties:
+        document_id: *id008
+        type:
+          type: string
+          description: ''
+          enum:
+          - INVOICE
+          - PACKING_LIST
+          - BL
+          - VGM
+          - HACCP
+          - LAB_COA
+          - SIMP_DATA
+          - DS2031
+          - PRIOR_NOTICE
+          - ISF
+          - CUSTOMS_STATUS
+          - MMPA_COA
+          - OTHER
+        version:
+          type: integer
+          minimum: 1
+        sha256:
+          type: string
+          description: ''
+          pattern: ^[a-f0-9]{64}$
+        status:
+          type: string
+          description: ''
+          enum:
+          - DRAFT
+          - REVIEWED
+          - APPROVED
+          - SUPERSEDED
+        original_required:
+          type: boolean
+        original_tracking_reference:
+          type: string
+          description: ''
+      required:
+      - document_id
+      - type
+      - version
+      - sha256
+      - status
+      - original_required
+    Manifest:
+      type: object
+      additionalProperties: false
+      properties:
+        shipment_id: *id008
+        documents:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/ManifestDocument'
+        reviewed_by: *id008
+        reviewed_at: *id010
+      required:
+      - shipment_id
+      - documents
+      description: Không coi scan DS2031 là thay giấy gốc; LAB_COA tách MMPA_COA; prior notice acknowledgement không
+        chứng minh release.
+    TraceabilityGraph:
+      type: object
+      additionalProperties: false
+      properties:
+        lot_id: *id008
+        direction:
+          type: string
+          description: ''
+          enum:
+          - upstream
+          - downstream
+          - both
+        generated_at: *id010
+        nodes:
+          type: array
+          minItems: 0
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              id: *id008
+              kind:
+                type: string
+                description: ''
+                enum:
+                - LOT
+                - FARM
+                - TRANSFORMATION
+                - SHIPMENT
+                - LOCATION
+                - CUSTOMER
+              label:
+                type: string
+                description: ''
+            required:
+            - id
+            - kind
+        edges:
+          type: array
+          minItems: 0
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              source_id: *id008
+              target_id: *id008
+              relation:
+                type: string
+                description: ''
+              quantity_kg:
+                type: number
+                minimum: 0
+                description: ' Unit: kg'
+              event_id: *id008
+            required:
+            - source_id
+            - target_id
+            - relation
+            - event_id
+      required:
+      - lot_id
+      - direction
+      - generated_at
+      - nodes
+      - edges
+    TraceabilityQuery:
+      type: object
+      additionalProperties: false
+      properties: {}

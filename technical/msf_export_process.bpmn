@@ -1,0 +1,362 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_MSF" targetNamespace="https://msf.example/bpmn" exporter="Nhom7 design proposal" exporterVersion="1.0">
+  <bpmn:message id="MsgPO" name="Đơn hàng" />
+  <bpmn:message id="MsgASN" name="ASN và hồ sơ" />
+  <bpmn:message id="MsgCargo" name="Bàn giao hàng" />
+  <bpmn:message id="MsgArrival" name="Hàng đến 3PL" />
+  <bpmn:collaboration id="Collaboration_MSF">
+    <bpmn:participant id="Pool_MSF" name="MEKONG SHRIMP FOODS" processRef="Process_MSF" />
+    <bpmn:participant id="Pool_Carrier" name="NHÀ VẬN TẢI / HÃNG TÀU" />
+    <bpmn:participant id="Pool_US" name="NHÀ NHẬP KHẨU / 3PL MỸ" processRef="Process_US" />
+    <bpmn:messageFlow id="m1" sourceRef="Dispatch" targetRef="Pool_Carrier" messageRef="MsgCargo" />
+    <bpmn:messageFlow id="m2" sourceRef="Dispatch" targetRef="StartASN" messageRef="MsgASN" />
+    <bpmn:messageFlow id="m3" sourceRef="Pool_Carrier" targetRef="Receive" messageRef="MsgArrival" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_MSF" isExecutable="false">
+    <bpmn:laneSet id="Lanes_Process_MSF">
+      <bpmn:lane id="Lane_Sales" name="Kinh doanh">
+        <bpmn:flowNodeRef>StartPO</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ReviewPO</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Split</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Warehouse" name="Kho / QA">
+        <bpmn:flowNodeRef>PickFEFO</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QALot</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Join</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Preload</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Ready</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Export" name="Xuất khẩu">
+        <bpmn:flowNodeRef>Docs</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>HoldOrigin</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndHoldOrigin</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Dispatch</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndDispatch</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="StartPO" name="PO">
+      <bpmn:outgoing>f1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MED_PO" messageRef="MsgPO" />
+    </bpmn:startEvent>
+    <bpmn:userTask id="ReviewPO" name="Duyệt PO / điều kiện giao">
+      <bpmn:incoming>f1</bpmn:incoming>
+      <bpmn:outgoing>f2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:parallelGateway id="Split" name="">
+      <bpmn:incoming>f2</bpmn:incoming>
+      <bpmn:outgoing>f3</bpmn:outgoing>
+      <bpmn:outgoing>f4</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:userTask id="PickFEFO" name="FEFO / quét lot">
+      <bpmn:incoming>f3</bpmn:incoming>
+      <bpmn:outgoing>f5</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="QALot" name="QA lô / hồ sơ nguồn">
+      <bpmn:incoming>f5</bpmn:incoming>
+      <bpmn:outgoing>f6</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Docs" name="Booking / hồ sơ hợp lệ">
+      <bpmn:incoming>f4</bpmn:incoming>
+      <bpmn:outgoing>f7</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:parallelGateway id="Join" name="">
+      <bpmn:incoming>f6</bpmn:incoming>
+      <bpmn:incoming>f7</bpmn:incoming>
+      <bpmn:outgoing>f8</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:userTask id="Preload" name="Kiểm tra đóng hàng">
+      <bpmn:incoming>f8</bpmn:incoming>
+      <bpmn:outgoing>f9</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Ready" name="Đạt?">
+      <bpmn:incoming>f9</bpmn:incoming>
+      <bpmn:outgoing>f10</bpmn:outgoing>
+      <bpmn:outgoing>f12</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="HoldOrigin" name="Giữ lô / sửa kế hoạch">
+      <bpmn:incoming>f10</bpmn:incoming>
+      <bpmn:outgoing>f11</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="EndHoldOrigin" name="Giữ; chờ kế hoạch mới">
+      <bpmn:incoming>f11</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sendTask id="Dispatch" name="Bàn giao / gửi ASN">
+      <bpmn:incoming>f12</bpmn:incoming>
+      <bpmn:outgoing>f13</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="EndDispatch" name="Đã bàn giao">
+      <bpmn:incoming>f13</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f1" sourceRef="StartPO" targetRef="ReviewPO" />
+    <bpmn:sequenceFlow id="f2" sourceRef="ReviewPO" targetRef="Split" />
+    <bpmn:sequenceFlow id="f3" sourceRef="Split" targetRef="PickFEFO" />
+    <bpmn:sequenceFlow id="f4" sourceRef="Split" targetRef="Docs" />
+    <bpmn:sequenceFlow id="f5" sourceRef="PickFEFO" targetRef="QALot" />
+    <bpmn:sequenceFlow id="f6" sourceRef="QALot" targetRef="Join" />
+    <bpmn:sequenceFlow id="f7" sourceRef="Docs" targetRef="Join" />
+    <bpmn:sequenceFlow id="f8" sourceRef="Join" targetRef="Preload" />
+    <bpmn:sequenceFlow id="f9" sourceRef="Preload" targetRef="Ready" />
+    <bpmn:sequenceFlow id="f10" sourceRef="Ready" targetRef="HoldOrigin" name="Không">
+      <bpmn:conditionExpression>approved = false</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="f11" sourceRef="HoldOrigin" targetRef="EndHoldOrigin" />
+    <bpmn:sequenceFlow id="f12" sourceRef="Ready" targetRef="Dispatch" name="Có">
+      <bpmn:conditionExpression>approved = true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="f13" sourceRef="Dispatch" targetRef="EndDispatch" />
+  </bpmn:process>
+  <bpmn:process id="Process_US" isExecutable="false">
+    <bpmn:laneSet id="Lanes_Process_US">
+      <bpmn:lane id="Lane_US" name="Nhập khẩu / QA / 3PL">
+        <bpmn:flowNodeRef>StartASN</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Receive</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>AssessUS</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>DecisionUS</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>HoldUS</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ReleaseUS</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndHoldUS</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndDoneUS</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="StartASN" name="ASN">
+      <bpmn:outgoing>f14</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MED_ASN" messageRef="MsgASN" />
+    </bpmn:startEvent>
+    <bpmn:receiveTask id="Receive" name="Nhận hàng / đọc logger">
+      <bpmn:incoming>f14</bpmn:incoming>
+      <bpmn:outgoing>f15</bpmn:outgoing>
+    </bpmn:receiveTask>
+    <bpmn:userTask id="AssessUS" name="Đối chiếu lô / nhiệt / hồ sơ">
+      <bpmn:incoming>f15</bpmn:incoming>
+      <bpmn:outgoing>f16</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="DecisionUS" name="Đạt?">
+      <bpmn:incoming>f16</bpmn:incoming>
+      <bpmn:outgoing>f17</bpmn:outgoing>
+      <bpmn:outgoing>f18</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="HoldUS" name="QA hold / thông báo CAPA">
+      <bpmn:incoming>f17</bpmn:incoming>
+      <bpmn:outgoing>f19</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="ReleaseUS" name="Release / xác nhận POD">
+      <bpmn:incoming>f18</bpmn:incoming>
+      <bpmn:outgoing>f20</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="EndHoldUS" name="Tiếp tục CAPA">
+      <bpmn:incoming>f19</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="EndDoneUS" name="Hoàn tất">
+      <bpmn:incoming>f20</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f14" sourceRef="StartASN" targetRef="Receive" />
+    <bpmn:sequenceFlow id="f15" sourceRef="Receive" targetRef="AssessUS" />
+    <bpmn:sequenceFlow id="f16" sourceRef="AssessUS" targetRef="DecisionUS" />
+    <bpmn:sequenceFlow id="f17" sourceRef="DecisionUS" targetRef="HoldUS" name="Không">
+      <bpmn:conditionExpression>approved = false</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="f18" sourceRef="DecisionUS" targetRef="ReleaseUS" name="Có">
+      <bpmn:conditionExpression>approved = true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="f19" sourceRef="HoldUS" targetRef="EndHoldUS" />
+    <bpmn:sequenceFlow id="f20" sourceRef="ReleaseUS" targetRef="EndDoneUS" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_MSF">
+    <bpmndi:BPMNPlane id="Plane_MSF" bpmnElement="Collaboration_MSF">
+      <bpmndi:BPMNShape id="Shape_Pool_MSF" bpmnElement="Pool_MSF" isHorizontal="true">
+        <dc:Bounds x="20" y="80" width="800" height="680" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Sales" bpmnElement="Lane_Sales" isHorizontal="true">
+        <dc:Bounds x="60" y="80" width="760" height="150" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Warehouse" bpmnElement="Lane_Warehouse" isHorizontal="true">
+        <dc:Bounds x="60" y="230" width="760" height="260" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Export" bpmnElement="Lane_Export" isHorizontal="true">
+        <dc:Bounds x="60" y="490" width="760" height="270" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Pool_Carrier" bpmnElement="Pool_Carrier" isHorizontal="true">
+        <dc:Bounds x="20" y="800" width="800" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Pool_US" bpmnElement="Pool_US" isHorizontal="true">
+        <dc:Bounds x="20" y="920" width="800" height="310" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_US" bpmnElement="Lane_US" isHorizontal="true">
+        <dc:Bounds x="60" y="920" width="760" height="310" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_StartPO" bpmnElement="StartPO">
+        <dc:Bounds x="104" y="129" width="32" height="32" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_ReviewPO" bpmnElement="ReviewPO">
+        <dc:Bounds x="205" y="110" width="165" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Split" bpmnElement="Split">
+        <dc:Bounds x="468" y="123" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_PickFEFO" bpmnElement="PickFEFO">
+        <dc:Bounds x="150" y="280" width="165" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_QALot" bpmnElement="QALot">
+        <dc:Bounds x="365" y="280" width="165" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Docs" bpmnElement="Docs">
+        <dc:Bounds x="610" y="550" width="165" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Join" bpmnElement="Join">
+        <dc:Bounds x="598" y="408" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Preload" bpmnElement="Preload">
+        <dc:Bounds x="350" y="395" width="165" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Ready" bpmnElement="Ready">
+        <dc:Bounds x="208" y="408" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_HoldOrigin" bpmnElement="HoldOrigin">
+        <dc:Bounds x="110" y="540" width="165" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_EndHoldOrigin" bpmnElement="EndHoldOrigin">
+        <dc:Bounds x="174" y="674" width="32" height="32" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Dispatch" bpmnElement="Dispatch">
+        <dc:Bounds x="350" y="600" width="165" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_EndDispatch" bpmnElement="EndDispatch">
+        <dc:Bounds x="584" y="619" width="32" height="32" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_StartASN" bpmnElement="StartASN">
+        <dc:Bounds x="104" y="959" width="32" height="32" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Receive" bpmnElement="Receive">
+        <dc:Bounds x="205" y="940" width="165" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_AssessUS" bpmnElement="AssessUS">
+        <dc:Bounds x="390" y="940" width="165" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_DecisionUS" bpmnElement="DecisionUS">
+        <dc:Bounds x="618" y="953" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_HoldUS" bpmnElement="HoldUS">
+        <dc:Bounds x="350" y="1050" width="165" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_ReleaseUS" bpmnElement="ReleaseUS">
+        <dc:Bounds x="565" y="1050" width="165" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_EndHoldUS" bpmnElement="EndHoldUS">
+        <dc:Bounds x="424" y="1164" width="32" height="32" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_EndDoneUS" bpmnElement="EndDoneUS">
+        <dc:Bounds x="634" y="1164" width="32" height="32" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_f1" bpmnElement="f1">
+        <di:waypoint x="136" y="145" />
+        <di:waypoint x="205" y="145" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f2" bpmnElement="f2">
+        <di:waypoint x="370" y="145" />
+        <di:waypoint x="468" y="145" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f3" bpmnElement="f3">
+        <di:waypoint x="490" y="167" />
+        <di:waypoint x="490" y="210" />
+        <di:waypoint x="232" y="210" />
+        <di:waypoint x="232" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f4" bpmnElement="f4">
+        <di:waypoint x="512" y="145" />
+        <di:waypoint x="795" y="145" />
+        <di:waypoint x="795" y="585" />
+        <di:waypoint x="775" y="585" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f5" bpmnElement="f5">
+        <di:waypoint x="315" y="315" />
+        <di:waypoint x="365" y="315" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f6" bpmnElement="f6">
+        <di:waypoint x="447" y="350" />
+        <di:waypoint x="447" y="375" />
+        <di:waypoint x="620" y="375" />
+        <di:waypoint x="620" y="408" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f7" bpmnElement="f7">
+        <di:waypoint x="692" y="550" />
+        <di:waypoint x="692" y="430" />
+        <di:waypoint x="642" y="430" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f8" bpmnElement="f8">
+        <di:waypoint x="598" y="430" />
+        <di:waypoint x="515" y="430" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f9" bpmnElement="f9">
+        <di:waypoint x="350" y="430" />
+        <di:waypoint x="252" y="430" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f10" bpmnElement="f10">
+        <di:waypoint x="208" y="430" />
+        <di:waypoint x="190" y="430" />
+        <di:waypoint x="190" y="540" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f11" bpmnElement="f11">
+        <di:waypoint x="190" y="610" />
+        <di:waypoint x="190" y="674" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f12" bpmnElement="f12">
+        <di:waypoint x="230" y="452" />
+        <di:waypoint x="230" y="490" />
+        <di:waypoint x="310" y="490" />
+        <di:waypoint x="310" y="635" />
+        <di:waypoint x="350" y="635" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f13" bpmnElement="f13">
+        <di:waypoint x="515" y="635" />
+        <di:waypoint x="584" y="635" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f14" bpmnElement="f14">
+        <di:waypoint x="136" y="975" />
+        <di:waypoint x="205" y="975" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f15" bpmnElement="f15">
+        <di:waypoint x="370" y="975" />
+        <di:waypoint x="390" y="975" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f16" bpmnElement="f16">
+        <di:waypoint x="555" y="975" />
+        <di:waypoint x="618" y="975" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f17" bpmnElement="f17">
+        <di:waypoint x="640" y="997" />
+        <di:waypoint x="640" y="1027" />
+        <di:waypoint x="440" y="1027" />
+        <di:waypoint x="440" y="1050" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f18" bpmnElement="f18">
+        <di:waypoint x="662" y="975" />
+        <di:waypoint x="754" y="975" />
+        <di:waypoint x="754" y="1085" />
+        <di:waypoint x="730" y="1085" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f19" bpmnElement="f19">
+        <di:waypoint x="440" y="1120" />
+        <di:waypoint x="440" y="1164" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f20" bpmnElement="f20">
+        <di:waypoint x="650" y="1120" />
+        <di:waypoint x="650" y="1164" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_m1" bpmnElement="m1">
+        <di:waypoint x="432" y="670" />
+        <di:waypoint x="432" y="800" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_m2" bpmnElement="m2">
+        <di:waypoint x="515" y="650" />
+        <di:waypoint x="811" y="650" />
+        <di:waypoint x="811" y="910" />
+        <di:waypoint x="120" y="910" />
+        <di:waypoint x="120" y="959" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_m3" bpmnElement="m3">
+        <di:waypoint x="287" y="880" />
+        <di:waypoint x="287" y="940" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

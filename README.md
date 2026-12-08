@@ -4,7 +4,7 @@ An academic group project for the E-logistics course (Group 7). This repository 
 
 **Live demo:** https://haha03092006.github.io/FINAL-ASSIGNMENT---Group-7/
 
-**Publication status:** The first web release preserves the research text, calculator and data dictionary; diagrams are lightweight web redraws. Original binary figures, Excel and full technical source files are available in the separately packaged source and should be uploaded to complete the repository.
+**Publication status:** The web release preserves the research text, calculator, data dictionary and original OpenAPI/BPMN specifications. Diagrams are lightweight web redraws. Original binary figures, Excel and the PDF diagram are in the separately packaged full source.
 
 ## Scope
 
