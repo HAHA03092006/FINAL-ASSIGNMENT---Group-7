@@ -1,15 +1,14 @@
 openapi: 3.0.3
-# Hồ sơ V4; giữ hợp đồng API kế thừa V3 (3.0.0) và event schema 1.0.
+# Đặc tả hợp đồng API 3.0.0; event schema 1.0.
 info:
-  title: MSF E-logistics Integration API - V4 Academic Documentation
+  title: MSF E-logistics Integration API
   version: 3.0.0
   description: 'Phụ lục kỹ thuật FINAL ASSIGNMENT nhóm 7. Tất cả endpoints là thiết
     kế minh họa của MSF, không phải API công khai của Odoo/Cargoo/Tive/FDA/CBP và
     chưa được triển khai. Các thao tác ghi dùng idempotency theo vòng đời nghiệp
-    vụ và yêu cầu lưu hồ sơ; các mốc SLA là mục tiêu thử nghiệm. Tài liệu thuộc
-    hồ sơ V4, kế thừa nguyên hợp đồng API V3 (version 3.0.0) và thiết kế tích hợp
+    vụ và yêu cầu lưu hồ sơ; các mốc SLA là mục tiêu thử nghiệm. Tài liệu mô tả hợp đồng API 3.0.0 và thiết kế tích hợp
     Odoo/Cargoo/Tive; không có API thật đang vận hành. Event schema 1.0 là phiên
-    bản dữ liệu, độc lập với phiên bản hợp đồng API và hồ sơ V4.'
+    bản dữ liệu, độc lập với phiên bản hợp đồng API.'
 servers:
 - url: https://api.msf.example/v1
   description: Reserved example domain; non-operational

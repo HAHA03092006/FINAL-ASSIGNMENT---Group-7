@@ -1,6 +1,6 @@
 # MSD - Chuỗi lạnh kết nối
 
-**Final Assignment E-logistics · Nhóm 7 · V4 · 08/12/2026**
+**Final Assignment E-logistics · Nhóm 7 · 08/12/2026**
 
 Trang mở từ QR là danh mục sáu phụ lục: chữ viết tắt, thuật ngữ, kiến trúc hệ thống, API, BPMN 2.0 và tài liệu tham khảo. Mỗi thẻ dẫn thẳng đến phần tương ứng trong toàn văn báo cáo. Mục **Tổng quan dự án** mở phần giới thiệu và các mô hình tương tác.
 
@@ -48,9 +48,9 @@ Sau đó mở `http://localhost:8000`. Có thể thay Python bằng bất kỳ m
 
 | Tệp hoặc thư mục | Vai trò |
 | --- | --- |
-| `index.html` | Trang mở từ QR: sáu nội dung phụ lục, báo cáo PDF và liên kết xem thêm |
+| `index.html` | Trang mở từ QR: sáu nội dung phụ lục, toàn văn báo cáo và liên kết xem thêm |
 | `overview.html` | Trang tổng quan và các mô hình tương tác |
-| `research.html` | Toàn văn báo cáo V4, trích dẫn và mục lục |
+| `research.html` | Toàn văn báo cáo , trích dẫn và mục lục |
 | `assets/model.js` | Hàm tính tài chính và truy vết đồ thị lô hàng |
 | `assets/app.js` | Giao diện mô hình tài chính và truy xuất |
 | `assets/navigation.js` | Tìm kiếm, menu, nhánh chuỗi lạnh và trạng thái giao diện |
@@ -58,11 +58,11 @@ Sau đó mở `http://localhost:8000`. Có thể thay Python bằng bất kỳ m
 | `assets/search-index.js` | Chỉ mục tìm kiếm cục bộ cho tổng quan và toàn văn |
 | `assets/style.css` | Hệ thống màu, kiểu chữ, bố cục và responsive |
 | `assets/research` | Hình báo cáo WebP không mất dữ liệu |
-| `technical` | PDF, PPTX, XLSX, dữ liệu đầy đủ và tài liệu thiết kế |
+| `technical` | PNG, PPTX, XLSX, sơ đồ PDF, dữ liệu đầy đủ và tài liệu thiết kế |
 | `tests` | Kiểm tra số học, sự kiện giao diện và cấu trúc tĩnh |
 | `DESIGN.md` | Tham khảo template, quyết định UX/UI và phạm vi đánh giá |
 
-Website thực hiện tính toán và truy xuất bằng JavaScript với bộ dữ liệu kèm theo. Backend nghiệp vụ, kết nối Odoo/Cargoo và thiết bị được mô tả trong đặc tả OpenAPI `/v1` và BPMN. Các tệp kỹ thuật có `v3` trong tên giữ phiên bản hợp đồng/schema; phiên bản bộ hồ sơ là V4.
+Website thực hiện tính toán và truy xuất bằng JavaScript với bộ dữ liệu kèm theo. Backend nghiệp vụ, kết nối Odoo/Cargoo và thiết bị được mô tả trong đặc tả OpenAPI `/v1` và BPMN. Các phiên bản chuẩn và hợp đồng API được giữ trong đặc tả kỹ thuật.
 
 ## Kiểm tra
 
@@ -79,7 +79,7 @@ Bốn bộ kiểm tra bao quát phép tính với dữ liệu nguồn, sự ki�
 
 Trang kiểm tra [`tests/responsive-preview.html`](tests/responsive-preview.html) hiển thị website trong iframe 360/768/1280 CSS px, có lựa chọn danh mục phụ lục/trang tổng quan/báo cáo và số đo viewport/scrollWidth. Trang hoạt động qua HTTP hoặc GitHub Pages.
 
-Các kiểm tra trình duyệt trước khi đổi trang mở từ QR gồm bố cục ở 360/768/1280 CSS px, menu di động, tìm kiếm không dấu, ba kịch bản tài chính, bốn nhánh chuỗi lạnh và mở báo cáo PDF. Bảng rộng cuộn trong vùng riêng và hỗ trợ phím mũi tên. Kiểm thử này sử dụng trình duyệt và iframe theo chiều rộng; đánh giá trên thiết bị cảm ứng thực và kiểm toán WCAG nằm ngoài phạm vi lần kiểm tra.
+Các kiểm tra trình duyệt trước khi đổi trang mở từ QR gồm bố cục ở 360/768/1280 CSS px, menu di động, tìm kiếm không dấu, ba kịch bản tài chính, bốn nhánh chuỗi lạnh và mở toàn văn báo cáo. Bảng rộng cuộn trong vùng riêng và hỗ trợ phím mũi tên. Kiểm thử này sử dụng trình duyệt và iframe theo chiều rộng; đánh giá trên thiết bị cảm ứng thực và kiểm toán WCAG nằm ngoài phạm vi lần kiểm tra.
 
 ## Triển khai GitHub Pages
 

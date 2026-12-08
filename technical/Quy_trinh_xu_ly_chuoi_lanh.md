@@ -1,6 +1,6 @@
 # SOP chuỗi lạnh và xử lý ngoại lệ
 
-Dùng trong bộ V4. Các trạng thái, ngưỡng và quyền QA kế thừa thiết kế V3.
+Quy trình quy định các trạng thái, ngưỡng cảnh báo và thẩm quyền xử lý của QA.
 
 ## 1. Phạm vi
 

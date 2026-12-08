@@ -1,4 +1,4 @@
-# Hồ sơ giao diện V4
+# Hồ sơ giao diện 
 
 Ngày đối chiếu: 08/12/2026.
 
@@ -9,11 +9,11 @@ Ngày đối chiếu: 08/12/2026.
 | [Logis — BootstrapMade](https://bootstrapmade.com/logis-bootstrap-logistics-website-template/) | Hero dành cho logistics, điều hướng ngắn, CTA nổi bật và bố cục responsive | Tham khảo cách dẫn từ tổng quan tuyến sang nhóm thông tin; chọn làm hướng bố cục chính |
 | [Logistics — Colorlib](https://colorlib.com/wp/template/logistics/) | Hệ thống khối nội dung logistics, hình minh họa và khả năng quét trang | Tham khảo sự tách bạch thông tin và nhịp khoảng trắng; bỏ carousel, parallax và form dịch vụ không phù hợp |
 
-V4 dùng HTML/CSS/JavaScript được viết riêng để phù hợp hồ sơ học thuật và chạy trên GitHub Pages. Không nhập bộ mã, ảnh stock, nhận xét khách hàng hoặc thông tin doanh nghiệp mẫu. Minh họa tuyến SVG thể hiện thứ tự các điểm kiểm soát; không phải bản đồ tỷ lệ hay hành trình tàu thực tế.
+Website dùng HTML/CSS/JavaScript được viết riêng để phù hợp hồ sơ học thuật và chạy trên GitHub Pages. Không nhập bộ mã, ảnh stock, nhận xét khách hàng hoặc thông tin doanh nghiệp mẫu. Minh họa tuyến SVG thể hiện thứ tự các điểm kiểm soát; không phải bản đồ tỷ lệ hay hành trình tàu thực tế.
 
 ## 2. Sáu nhóm tiêu chí
 
-| Nhóm | Cách áp dụng trong V4 | Cách kiểm tra |
+| Nhóm | Cách áp dụng | Cách kiểm tra |
 | --- | --- | --- |
 | UX và điều hướng | Trang mở QR là danh mục 6 phụ lục; 3 mục Phụ lục / Báo cáo / Tổng quan dự án; breadcrumb, search có/không dấu và liên kết đến đúng phần | Mở một phụ lục trong 1 lần nhấp từ trang QR; các mô hình nằm ở trang tổng quan; tìm “thuat ngu”, “API”, “BPMN”, “198”; thông báo khi không có kết quả |
 | Phân cấp thị giác | Nền ivory/trắng chủ đạo, navy/teal làm màu bổ trợ, amber làm điểm nhấn; một họ Arial/DejaVu Sans với MathML do trình duyệt hiển thị; thân bài 16 px, line-height 1,55 | Rà thứ tự tiêu đề, khoảng trắng, trạng thái CTA và các cặp màu |

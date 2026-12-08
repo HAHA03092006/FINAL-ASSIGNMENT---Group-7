@@ -1,4 +1,4 @@
-# DỮ LIỆU TRUY XUẤT V4 — MSF
+# DỮ LIỆU TRUY XUẤT  — MSF
 
 **DEMO_ONLY / EXAMPLE.** Bộ dữ liệu mô phỏng phục vụ kiểm tra thiết kế và diễn tập truy xuất trong FINAL ASSIGNMENT. Các bản ghi hồ sơ dùng để kiểm tra liên kết dữ liệu, không thay thế chứng từ tuân thủ hoặc biểu mẫu chính thức.
 
@@ -6,7 +6,7 @@
 
 | Tệp | Nội dung |
 |---|---|
-| `Du_lieu_truy_xuat_V4.xlsx` | 5 trang tính có dữ liệu dạng bảng để lọc/sắp xếp và công thức kiểm tra |
+| `Du_lieu_truy_xuat.xlsx` | 5 trang tính có dữ liệu dạng bảng để lọc/sắp xếp và công thức kiểm tra |
 | `trace_events.csv` | 24 dòng sự kiện, thuộc 12 `event_id` riêng biệt |
 | `lot_genealogy.csv` | 6 cạnh đầu vào–mẻ–đầu ra, gồm phụ phẩm và hao hụt |
 | `document_registry.csv` | 21 bản ghi danh mục loại chứng từ, không phải 21 chứng từ thật |

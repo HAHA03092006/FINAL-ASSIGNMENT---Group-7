@@ -1,4 +1,4 @@
-# PHỤ LỤC KỸ THUẬT V4
+# PHỤ LỤC KỸ THUẬT 
 
 Phụ lục mô tả thiết kế e-logistics cho Mekong Shrimp Foods, doanh nghiệp giả định tại Cần Thơ, gồm cấu hình tích hợp, dữ liệu mô phỏng và kế hoạch nghiệm thu.
 
@@ -14,15 +14,15 @@ Odoo 19 Enterprise Custom quản lý đơn hàng, khách hàng, tồn kho, lô v
 | msf_export_process.bpmn | Quy trình xuất khẩu, mô hình không thực thi |
 | bpmn_export.svg/png; bpmn_receiving.svg/png | Hai phần của quy trình xuất và nhận hàng |
 | coldchain_incident.bpmn; bpmn_coldchain.svg/png/pdf | Quy trình xử lý ngoại lệ, QA HOLD và quyết định chất lượng |
-| openapi_msf_v3.yaml | Tám endpoint dự kiến của MSF; không phải API của hãng hay cơ quan quản lý |
+| Dac_ta_API.yaml | Tám endpoint dự kiến của MSF; không phải API của hãng hay cơ quan quản lý |
 | telemetry_event_sample.json | Ví dụ dữ liệu Tive gửi bù; schema_version 1.0 khác phiên bản hồ sơ |
 | transformation_sample.json | Hai đầu vào, hai đầu ra và cân bằng khối lượng |
 | data_dictionary.csv | Từ điển trường tích hợp |
 | trace_events.csv; lot_genealogy.csv; document_registry.csv | Nhật ký hàng hóa, quan hệ nguồn–đích và danh mục hồ sơ giả lập |
-| uat_plan_v3.csv | 14 tình huống nghiệm thu; trạng thái NOT_RUN_DESIGN_ONLY |
+| Ke_hoach_kiem_thu_nghiem_thu.csv | 14 tình huống nghiệm thu; trạng thái NOT_RUN_DESIGN_ONLY |
 | README_truy_xuat.md | Cách đọc dữ liệu và diễn tập thu hồi |
-| SOP_chuoi_lanh_V3.md | Quy tắc cảnh báo và thẩm quyền xử lý |
-| data/financial_model.json; data/carbon_model.json | Mô hình toàn diện giữ nguyên từ V3; tài chính V4 bổ sung ngân sách thử nghiệm |
+| Quy_trinh_xu_ly_chuoi_lanh.md | Quy tắc cảnh báo và thẩm quyền xử lý |
+| data/financial_model.json; data/carbon_model.json | Mô hình tài chính toàn diện và phát thải; ngân sách thử nghiệm được trình bày riêng |
 | data/traceability.json | Dữ liệu dùng chung cho minh họa truy xuất trên website |
 
 ## Quy ước dữ liệu và nghiệp vụ
@@ -39,10 +39,10 @@ Odoo 19 Enterprise Custom quản lý đơn hàng, khách hàng, tồn kho, lô v
 
 Phương án toàn diện dùng đầu tư 2.200 triệu VND, OPEX 1.012,8 triệu/năm, hệ số quy kết giảm tổn thất 60%, không có lợi ích trong 6 tháng đầu. NPV 3 năm âm 1.270,064 triệu; NPV 5 năm âm 419,823 triệu tại chiết khấu 12%. Kết luận là xem xét thí điểm trong phạm vi và ngân sách được phê duyệt riêng, rồi cập nhật dữ liệu trước quyết định mở rộng. Quyết định đầu tư toàn diện xét đồng thời kết quả kỹ thuật và hiệu quả tài chính.
 
-Công thức và đầu vào được trình bày trong mô hình Excel V4 và data/financial_model.json. Giá, tỷ lệ tổn thất và lợi ích lấy từ giả định của nhóm. Nguồn pháp lý và học thuật chi tiết nằm trong báo cáo V4.
+Công thức và đầu vào được trình bày trong mô hình Excel  và data/financial_model.json. Giá, tỷ lệ tổn thất và lợi ích lấy từ giả định của nhóm. Nguồn pháp lý và học thuật chi tiết nằm trong báo cáo.
 
 ## Thử nghiệm trước khi mở rộng
 
 Ngân sách đề nghị 198 triệu đồng cho 12 tuần, 5 container (100 tấn), gồm 180 triệu dự toán và 18 triệu dự phòng. Đơn giá là giả định, cần xác nhận bằng báo giá. Mẫu 5 container phục vụ kiểm tra dữ liệu và quy trình; tác động đến tổn thất cả năm cần được theo dõi thêm. Chi tiết ở `data/pilot_model.json` và mục 6.7 báo cáo.
 
-V4 giữ nguyên hợp đồng OpenAPI và kế hoạch UAT kế thừa từ V3. Vì thế `openapi_msf_v3.yaml`, `uat_plan_v3.csv` và `SOP_chuoi_lanh_V3.md` giữ tên để truy vết phiên bản kỹ thuật. Số phiên bản hồ sơ không làm thay đổi `schema_version` của dữ liệu.
+Phiên bản hợp đồng API và schema dữ liệu được ghi trong đặc tả. Kế hoạch UAT gồm 14 tình huống kiểm thử nghiệm thu.

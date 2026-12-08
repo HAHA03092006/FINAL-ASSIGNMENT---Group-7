@@ -14,12 +14,10 @@
       "Tiền carbon",
       "Thuế nhập khẩu/AD/CVD tiết kiệm"
     ],
-    "version": "V4",
     "model_status": "DESIGN_ASSUMPTIONS_NOT_OBSERVED",
     "decision": "Chưa phê duyệt triển khai toàn diện. Đề xuất thử nghiệm 12 tuần, 5 container/100 tấn với trần đề nghị 198 triệu đồng; ngân sách là giả định, chưa có báo giá hoặc kết quả vận hành.",
     "attribution_note": "Hệ số quy kết 60% kế thừa cách tiếp cận của bản 1, là giả định học thuật cần kiểm định; không phải ước lượng nhân quả.",
     "timing_note": "Tháng 1–6 không ghi nhận lợi ích; OPEX trả đủ từ tháng 1. Cơ sở/thuận lợi đạt mức ổn định từ tháng 7. Thận trọng chỉ đạt 80% mức ổn định trong tháng 7–12.",
-    "retained_core_version": "V3",
     "pilot_accounting": "Ngân sách thử nghiệm được trình bày riêng, không cộng vào hoặc trừ khỏi dòng tiền toàn diện. Khi thẩm định lại phải đối soát chi phí còn phải chi và phần tái sử dụng có bằng chứng."
   },
   "shared": {
@@ -1689,7 +1687,7 @@
     }
   },
   "upper_attribution_comparison": {
-    "label": "Chỉ tăng hệ số quy kết lên 100%, giữ nguyên các giả định cơ sở V3",
+    "label": "Chỉ tăng hệ số quy kết lên 100%, giữ nguyên các giả định của kịch bản cơ sở",
     "quantity_kg": 2400000,
     "cargo_value": 360000,
     "investment": 2200,
@@ -10802,7 +10800,7 @@
   "comparison_notes": [
     "Bản 2 trước kết hợp: NPV3 355,647 triệu với quy kết 100% và lợi ích năm 1 bằng 60%.",
     "Chỉ sửa năm 1 về 50%: NPV3 137,826 triệu.",
-    "Bản 3 cơ sở: thêm quy kết 60%: NPV3 -1.270,064 triệu. Không so các NPV này như hiệu quả quan sát thực tế."
+    "Kịch bản cơ sở: thêm quy kết 60%: NPV3 -1.270,064 triệu. Không so các NPV này như hiệu quả quan sát thực tế."
   ],
   "pilot": {
     "version": 4,
