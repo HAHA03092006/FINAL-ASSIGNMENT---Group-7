@@ -1,5 +1,5 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
-const root=path.resolve(__dirname,'..');const html=fs.readFileSync(path.join(root,'index.html'),'utf8');const nodes={};
+const root=path.resolve(__dirname,'..');const html=fs.readFileSync(path.join(root,'overview.html'),'utf8');const nodes={};
 for(const m of html.matchAll(/id="([^"]+)"/g)){assert.ok(!nodes[m[1]],'duplicate ID '+m[1]);nodes[m[1]]={value:'',textContent:'',innerHTML:'',className:'',events:{},addEventListener(k,fn){this.events[k]=fn;}};}
 nodes.scenario.value='Cơ sở';nodes.alpha.value='60';nodes.sourceLot.value='SIM-UP-A';
 const context={console,Intl,Math,Number,String,Object,Array,Set,JSON,document:{getElementById(id){assert.ok(nodes[id],'Missing element '+id);return nodes[id]}},window:{}};context.window=context;vm.createContext(context);

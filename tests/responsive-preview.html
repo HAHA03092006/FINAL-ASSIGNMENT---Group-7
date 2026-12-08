@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>Kiểm tra responsive · MSF V4</title>
+  <title>Kiểm tra responsive · MSD V4</title>
   <style>
     :root{font:16px/1.5 Arial,sans-serif;color:#21383f;background:#f4f6f2}
     *{box-sizing:border-box}body{margin:0;padding:24px}main{max-width:1400px;margin:auto}
@@ -33,7 +33,7 @@
       <select id="widthSelect"><option value="360">360 px · Điện thoại</option><option value="768">768 px · Máy tính bảng</option><option value="1280">1280 px · Máy tính</option></select>
     </label>
     <label for="routeSelect">Trang cần kiểm tra
-      <select id="routeSelect"><option value="home">Trang tổng quan</option><option value="research">Báo cáo nghiên cứu</option></select>
+      <select id="routeSelect"><option value="home">Danh mục phụ lục</option><option value="overview">Trang tổng quan</option><option value="research">Báo cáo nghiên cứu</option></select>
     </label>
     <button id="measureButton" type="button">Đọc lại kích thước</button>
     <a href="../index.html">Mở website ngoài khung ↗</a>
@@ -44,14 +44,14 @@
     <small>Viewport là chiều rộng thực của cửa sổ trong iframe; trang rộng hơn viewport cho thấy có cuộn ngang toàn trang.</small>
   </div>
   <div class="stage" tabindex="0" role="region" aria-label="Khung kiểm tra, cuộn ngang vùng ngoài nếu màn hình hẹp">
-    <iframe id="previewFrame" title="Website MSF trong khung kiểm tra responsive" src="../index.html" width="360" height="820"></iframe>
+    <iframe id="previewFrame" title="Website MSD trong khung kiểm tra responsive" src="../index.html" width="360" height="820"></iframe>
   </div>
   <p class="note">Cuộn ngang trong vùng màu xám khi chọn khung lớn hơn màn hình ngoài là hành vi dự kiến của trang kiểm tra. Điều cần kiểm tra là website bên trong iframe. Bảng dữ liệu rộng được phép cuộn trong khung bảng riêng. Công cụ này kiểm tra bố cục theo viewport; không thay thiết bị cảm ứng thật, kiểm thử trình duyệt khác hoặc đánh giá toàn bộ WCAG.</p>
 </main>
 <script>
 (()=>{'use strict';
   const frame=document.getElementById('previewFrame'),widthSelect=document.getElementById('widthSelect'),routeSelect=document.getElementById('routeSelect'),status=document.getElementById('measurement'),title=document.getElementById('measurementTitle'),details=document.getElementById('measurementDetails');
-  const allowedWidths=new Set([360,768,1280]),routes={home:'../index.html',research:'../research.html'};
+  const allowedWidths=new Set([360,768,1280]),routes={home:'../index.html',overview:'../overview.html',research:'../research.html'};
   let selectedWidth=360,resizeTimer,loaded=false;
   function measure(){
     if(!loaded)return;

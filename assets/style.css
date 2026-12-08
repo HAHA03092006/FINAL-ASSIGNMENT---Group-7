@@ -25,3 +25,45 @@ html{scroll-padding-top:0}.section,main{scroll-margin-top:110px}@media(max-width
 #sources .method-note h3{margin:0 0 12px}
 #sources .method-note p{margin:0}
 @media(max-width:650px){#controls .controls-followup{margin-top:24px}}
+
+/* QR entry: a focused directory of the six research appendices. */
+.primary-nav a[aria-current=page]{color:var(--teal)}
+.primary-nav a[aria-current=page]:after{right:0}
+.appendix-page{background:var(--wash)}
+.appendix-intro{padding:28px 0 27px;background:#fff;border-bottom:1px solid var(--line)}
+.appendix-intro .breadcrumbs{color:var(--muted);margin-bottom:24px}
+.appendix-intro .eyebrow{margin-bottom:9px}
+.appendix-intro .eyebrow-line{background:var(--teal)}
+.appendix-intro-row{display:flex;justify-content:space-between;align-items:center;gap:28px}
+.appendix-intro h1{font-size:clamp(36px,4vw,48px);line-height:1.15;letter-spacing:-1.4px;margin:0 0 15px}
+.appendix-lead{max-width:780px;font-size:17px;line-height:1.55;color:var(--muted);margin:0}
+.appendix-pdf{flex-shrink:0;font-size:15px;gap:24px;min-height:52px}
+.appendix-pdf:hover{background:#075b57}
+.file-type{font-size:12px;font-weight:400;white-space:nowrap}
+.appendix-directory{padding:28px 0 32px;scroll-margin-top:110px}
+.appendix-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.appendix-card{display:flex;flex-direction:column;min-width:0;min-height:220px;padding:23px 25px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);text-decoration:none;transition:border-color .15s,box-shadow .15s}
+.appendix-card:hover{border-color:var(--teal);box-shadow:0 6px 18px #102f3c0c}
+.appendix-card-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;color:var(--teal)}
+.appendix-number{font-size:12px;letter-spacing:1px;color:var(--muted);font-variant-numeric:tabular-nums}
+.appendix-card h2{font-size:22px;line-height:1.3;letter-spacing:-.3px;margin:0 0 10px}
+.appendix-card p{font-size:16px;line-height:1.5;color:var(--muted);margin:0 0 22px;max-width:350px}
+.appendix-card-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:14px;border-top:1px solid #e2e9e3;font-size:12px;color:var(--muted)}
+.appendix-card-action{font-size:14px;font-weight:700;color:var(--teal);white-space:nowrap}
+.appendix-card-action span{font-size:17px;margin-left:8px}
+.appendix-more{padding:0 0 32px}
+.appendix-more-box{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:28px 32px;border-radius:9px;background:var(--navy);color:#e2eeeb}
+.appendix-more-box .eyebrow{font-size:10px;color:#b8e5d9;margin-bottom:8px}
+.appendix-more h2{font-size:24px;line-height:1.3;letter-spacing:-.3px;color:#fff;margin:0 0 8px}
+.appendix-more p:not(.eyebrow){font-size:16px;line-height:1.5;margin:0;max-width:650px}
+.appendix-more .button{flex-shrink:0;font-size:15px}
+.appendix-footer{background:#fff;padding:14px 0;border-top:1px solid var(--line)}
+.appendix-footer>.container{display:flex;align-items:center;justify-content:space-between;gap:28px}
+.appendix-footer p{margin:0;display:flex;align-items:center;gap:16px;color:var(--muted);font-size:11px;letter-spacing:.3px}
+.appendix-footer strong{color:var(--navy);font-size:12px;letter-spacing:1px}
+.appendix-footer nav{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.appendix-footer a{display:inline-flex;min-height:44px;align-items:center;gap:6px;font-size:13px}
+@media(max-width:1100px){.appendix-grid{gap:16px}.appendix-card{padding:22px}.appendix-card h2{font-size:21px}.appendix-intro-row{gap:24px}.appendix-footer>.container{align-items:flex-start}.appendix-footer p{display:block;padding-top:11px;line-height:1.5}.appendix-footer p span{display:block;margin-top:6px}}
+@media(max-width:900px){.appendix-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.appendix-intro-row{align-items:flex-start}.appendix-intro h1{font-size:39px}.appendix-lead{font-size:16px}.appendix-pdf{font-size:14px;gap:16px;margin-top:25px}.desktop-break{display:none}.appendix-more-box{padding:26px}.appendix-more h2{font-size:22px}.appendix-more .button{font-size:14px}.appendix-footer>.container{flex-wrap:wrap;gap:10px}.appendix-footer p{display:flex;align-items:center;padding:0}.appendix-footer p span{margin:0}.appendix-footer nav{gap:24px}}
+@media(max-width:650px){.appendix-intro{padding:22px 0 24px}.appendix-intro .breadcrumbs{margin-bottom:20px;font-size:11px}.appendix-intro .eyebrow{font-size:10px}.appendix-intro-row{display:block}.appendix-intro h1{font-size:37px;letter-spacing:-1.2px;line-height:1.18;margin-bottom:14px}.appendix-lead{font-size:16px}.appendix-pdf{margin-top:20px;width:100%;justify-content:space-between;font-size:15px}.appendix-directory{padding:22px 0 24px;scroll-margin-top:150px}.appendix-grid{grid-template-columns:1fr;gap:14px}.appendix-card{padding:21px;min-height:0}.appendix-card-top{margin-bottom:14px}.appendix-card h2{font-size:22px;margin-bottom:9px}.appendix-card p{margin-bottom:17px;max-width:none}.appendix-card-bottom{padding-top:12px}.appendix-more{padding-bottom:24px}.appendix-more-box{display:block;padding:24px 22px}.appendix-more h2{font-size:23px}.appendix-more .button{margin-top:22px;width:100%;justify-content:space-between;font-size:15px}.appendix-footer{padding-block:20px}.appendix-footer>.container{display:block}.appendix-footer p{display:block;font-size:10px}.appendix-footer p span{margin-top:5px}.appendix-footer nav{margin-top:12px;gap:0 18px}.appendix-footer a{font-size:13px}}
+@media print{.appendix-intro{padding:0 0 18px}.appendix-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.appendix-card{break-inside:avoid;box-shadow:none}.appendix-pdf,.appendix-more{display:none}.appendix-card h2{font-size:18px}.appendix-card p{font-size:12px}.appendix-directory{padding-top:20px}.appendix-card-bottom{font-size:11px}}

@@ -1,6 +1,8 @@
-# MSF — Chuỗi lạnh kết nối
+# MSD - Chuỗi lạnh kết nối
 
 **Final Assignment E-logistics · Nhóm 7 · V4 · 08/12/2026**
+
+Trang mở từ QR là danh mục sáu phụ lục: chữ viết tắt, thuật ngữ, kiến trúc hệ thống, API, BPMN 2.0 và tài liệu tham khảo. Mỗi thẻ dẫn thẳng đến phần tương ứng trong toàn văn báo cáo. Mục **Tổng quan dự án** mở phần giới thiệu và các mô hình tương tác.
 
 Website phụ lục cho đề tài E-logistics tích hợp trong chuỗi cung ứng tôm IQF Việt Nam – Hoa Kỳ. Dự án kết hợp báo cáo nghiên cứu, mô hình tài chính, truy xuất lô và quy trình xử lý chuỗi lạnh. Tình huống sử dụng doanh nghiệp giả định Mekong Shrimp Foods (MSF); cơ sở dữ liệu và giả định được trình bày trong báo cáo.
 
@@ -8,6 +10,7 @@ Website phụ lục cho đề tài E-logistics tích hợp trong chuỗi cung �
 
 ## Chức năng
 
+- Danh mục phụ lục: truy cập trực tiếp sáu nội dung chính trong một lần nhấp sau khi mở QR.
 - Mô hình tài chính: so sánh ba kịch bản, điều chỉnh hệ số quy kết giảm tổn thất, xem NPV và dòng tiền.
 - Truy xuất lô: đi từ SIM-UP-A hoặc SIM-UP-B qua mẻ chung, hai lô thành phẩm và hai khách nhận.
 - Chuỗi lạnh: bốn tình huống minh họa để phân biệt cảnh báo, đánh giá chất lượng, thiếu dữ liệu và ngoại tuyến dự kiến.
@@ -45,7 +48,8 @@ Sau đó mở `http://localhost:8000`. Có thể thay Python bằng bất kỳ m
 
 | Tệp hoặc thư mục | Vai trò |
 | --- | --- |
-| `index.html` | Trang tổng quan và các mô hình tương tác |
+| `index.html` | Trang mở từ QR: sáu nội dung phụ lục, báo cáo PDF và liên kết xem thêm |
+| `overview.html` | Trang tổng quan và các mô hình tương tác |
 | `research.html` | Toàn văn báo cáo V4, trích dẫn và mục lục |
 | `assets/model.js` | Hàm tính tài chính và truy vết đồ thị lô hàng |
 | `assets/app.js` | Giao diện mô hình tài chính và truy xuất |
@@ -73,13 +77,13 @@ node tests/static.test.cjs
 
 Bốn bộ kiểm tra bao quát phép tính với dữ liệu nguồn, sự kiện giao diện bằng DOM mô phỏng, điều hướng và liên kết nội bộ. Kiểm tra tĩnh đối chiếu ID, công thức, chú thích và chín cặp màu chữ/nền.
 
-Trang kiểm tra [`tests/responsive-preview.html`](tests/responsive-preview.html) hiển thị website trong iframe 360/768/1280 CSS px, có lựa chọn trang tổng quan/báo cáo và số đo viewport/scrollWidth. Trang hoạt động qua HTTP hoặc GitHub Pages.
+Trang kiểm tra [`tests/responsive-preview.html`](tests/responsive-preview.html) hiển thị website trong iframe 360/768/1280 CSS px, có lựa chọn danh mục phụ lục/trang tổng quan/báo cáo và số đo viewport/scrollWidth. Trang hoạt động qua HTTP hoặc GitHub Pages.
 
-Phạm vi kiểm tra trình duyệt gồm bố cục ở 360/768/1280 CSS px, menu di động, tìm kiếm không dấu, ba kịch bản tài chính, bốn nhánh chuỗi lạnh và mở báo cáo PDF. Bảng rộng cuộn trong vùng riêng và hỗ trợ phím mũi tên. Kiểm thử này sử dụng trình duyệt và iframe theo chiều rộng; đánh giá trên thiết bị cảm ứng thực và kiểm toán WCAG nằm ngoài phạm vi lần kiểm tra.
+Các kiểm tra trình duyệt trước khi đổi trang mở từ QR gồm bố cục ở 360/768/1280 CSS px, menu di động, tìm kiếm không dấu, ba kịch bản tài chính, bốn nhánh chuỗi lạnh và mở báo cáo PDF. Bảng rộng cuộn trong vùng riêng và hỗ trợ phím mũi tên. Kiểm thử này sử dụng trình duyệt và iframe theo chiều rộng; đánh giá trên thiết bị cảm ứng thực và kiểm toán WCAG nằm ngoài phạm vi lần kiểm tra.
 
 ## Triển khai GitHub Pages
 
-Đưa các tệp này vào gốc nhánh `main`; giữ `.nojekyll`. Trong **Settings → Pages**, dùng **Deploy from a branch → main → /(root)**. QR trỏ tới URL website phía trên và không cần đổi khi cập nhật nội dung cùng địa chỉ.
+Đưa các tệp này vào gốc nhánh `main`; giữ `.nojekyll`. Trong **Settings → Pages**, dùng **Deploy from a branch → main → /(root)**. QR trỏ tới URL website phía trên và mở trực tiếp danh mục phụ lục. `overview.html` là trang giới thiệu và mô hình; `research.html` là toàn văn báo cáo. QR không cần đổi khi cập nhật nội dung tại cùng địa chỉ.
 
 Chỉ công khai mã nguồn website cùng tài liệu trong `technical`. Bảng đóng góp, MSSV, chữ ký và toàn bộ ZIP bài nộp riêng không nằm trong phạm vi công khai.
 
