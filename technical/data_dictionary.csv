@@ -1,4 +1,4 @@
-entity,field,data_type,unit,required,system_of_record,validation_rule,example
+﻿entity,field,data_type,unit,required,system_of_record,validation_rule,example
 order,order_id,string,—,yes,Odoo,Duy nhất; không đổi sau phát hành,MSF-PO-DEMO-001
 order,buyer_po,string,—,yes,Odoo,Khóa PO khách; dùng cùng version cho idempotency,BUYER-PO-DEMO
 order,min_remaining_days,integer,days,yes,Odoo,Điều kiện hợp đồng; ví dụ180 là giả định,180

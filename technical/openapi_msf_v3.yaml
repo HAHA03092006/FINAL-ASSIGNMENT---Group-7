@@ -1,10 +1,15 @@
 openapi: 3.0.3
+# Hồ sơ V4; giữ hợp đồng API kế thừa V3 (3.0.0) và event schema 1.0.
 info:
-  title: MSF E-logistics Integration API – Design Proposal
-  version: 1.0.0
-  description: Phụ lục kỹ thuật FINAL ASSIGNMENT nhóm 7. Tất cả endpoints là thiết kế minh họa của MSF, không phải
-    API công khai của Odoo/Cargoo/Tive/FDA/CBP và chưa được triển khai. Giữ idempotency tối thiểu theo vòng đời
-    nghiệp vụ và yêu cầu lưu hồ sơ; các mốc SLA là mục tiêu pilot.
+  title: MSF E-logistics Integration API - V4 Academic Documentation
+  version: 3.0.0
+  description: 'Phụ lục kỹ thuật FINAL ASSIGNMENT nhóm 7. Tất cả endpoints là thiết
+    kế minh họa của MSF, không phải API công khai của Odoo/Cargoo/Tive/FDA/CBP và
+    chưa được triển khai. Các thao tác ghi dùng idempotency theo vòng đời nghiệp
+    vụ và yêu cầu lưu hồ sơ; các mốc SLA là mục tiêu thử nghiệm. Tài liệu thuộc
+    hồ sơ V4, kế thừa nguyên hợp đồng API V3 (version 3.0.0) và thiết kế tích hợp
+    Odoo/Cargoo/Tive; không có API thật đang vận hành. Event schema 1.0 là phiên
+    bản dữ liệu, độc lập với phiên bản hợp đồng API và hồ sơ V4.'
 servers:
 - url: https://api.msf.example/v1
   description: Reserved example domain; non-operational
@@ -26,7 +31,8 @@ paths:
               $ref: '#/components/schemas/Order'
       responses:
         '202':
-          description: Accepted to durable processing queue; does not mean shipment released.
+          description: Accepted to durable processing queue; does not mean shipment
+            released.
           content:
             application/json:
               schema:
@@ -50,7 +56,8 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
         '409': &id004
-          description: Duplicate key with different content, QA hold, missing legal gate, or version conflict
+          description: Duplicate key with different content, QA hold, missing legal
+            gate, or version conflict
           content:
             application/json:
               schema:
@@ -73,6 +80,10 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+      description: ' Phân quyền theo tenant, đối tác, lô và shipment; chỉ xử lý phạm
+        vi được cấp. Khóa idempotency cùng body trả cùng receipt; khác body trả 409.
+        HTTP202 chỉ xác nhận lưu bền vững, chưa xác nhận nghiệp vụ hoàn tất hoặc hàng
+        được release.'
   /lots/transformations:
     post:
       summary: Ghi quan hệ chuyển hóa lô và cân bằng khối lượng
@@ -90,7 +101,8 @@ paths:
               $ref: '#/components/schemas/Transformation'
       responses:
         '202':
-          description: Accepted to durable processing queue; does not mean shipment released.
+          description: Accepted to durable processing queue; does not mean shipment
+            released.
           content:
             application/json:
               schema:
@@ -102,6 +114,10 @@ paths:
         '422': *id005
         '429': *id006
         '503': *id007
+      description: ' Phân quyền theo tenant, đối tác, lô và shipment; chỉ xử lý phạm
+        vi được cấp. Khóa idempotency cùng body trả cùng receipt; khác body trả 409.
+        HTTP202 chỉ xác nhận lưu bền vững, chưa xác nhận nghiệp vụ hoàn tất hoặc hàng
+        được release.'
   /shipments:
     post:
       summary: Tạo lệnh vận tải từ lô đủ điều kiện
@@ -119,7 +135,8 @@ paths:
               $ref: '#/components/schemas/Shipment'
       responses:
         '202':
-          description: Accepted to durable processing queue; does not mean shipment released.
+          description: Accepted to durable processing queue; does not mean shipment
+            released.
           content:
             application/json:
               schema:
@@ -131,6 +148,10 @@ paths:
         '422': *id005
         '429': *id006
         '503': *id007
+      description: ' Phân quyền theo tenant, đối tác, lô và shipment; chỉ xử lý phạm
+        vi được cấp. Khóa idempotency cùng body trả cùng receipt; khác body trả 409.
+        HTTP202 chỉ xác nhận lưu bền vững, chưa xác nhận nghiệp vụ hoàn tất hoặc hàng
+        được release.'
   /transport-events:
     post:
       summary: Nhận sự kiện vận tải đã chuẩn hóa từ adapter
@@ -148,7 +169,8 @@ paths:
               $ref: '#/components/schemas/TransportEvent'
       responses:
         '202':
-          description: Accepted to durable processing queue; does not mean shipment released.
+          description: Accepted to durable processing queue; does not mean shipment
+            released.
           content:
             application/json:
               schema:
@@ -160,6 +182,10 @@ paths:
         '422': *id005
         '429': *id006
         '503': *id007
+      description: ' Phân quyền theo tenant, đối tác, lô và shipment; chỉ xử lý phạm
+        vi được cấp. Khóa idempotency cùng body trả cùng receipt; khác body trả 409.
+        HTTP202 chỉ xác nhận lưu bền vững, chưa xác nhận nghiệp vụ hoàn tất hoặc hàng
+        được release.'
   /telemetry/batches:
     post:
       summary: Nhận lô dữ liệu sensor; giữ timestamp gốc
@@ -177,7 +203,8 @@ paths:
               $ref: '#/components/schemas/TelemetryBatch'
       responses:
         '202':
-          description: Accepted to durable processing queue; does not mean shipment released.
+          description: Accepted to durable processing queue; does not mean shipment
+            released.
           content:
             application/json:
               schema:
@@ -189,6 +216,10 @@ paths:
         '422': *id005
         '429': *id006
         '503': *id007
+      description: ' Phân quyền theo tenant, đối tác, lô và shipment; chỉ xử lý phạm
+        vi được cấp. Khóa idempotency cùng body trả cùng receipt; khác body trả 409.
+        HTTP202 chỉ xác nhận lưu bền vững, chưa xác nhận nghiệp vụ hoàn tất hoặc hàng
+        được release.'
   /quality/decisions:
     post:
       summary: Phê duyệt QA, khóa hoặc mở lô theo thẩm quyền
@@ -205,7 +236,8 @@ paths:
               $ref: '#/components/schemas/QualityDecision'
       responses:
         '202':
-          description: Accepted to durable processing queue; does not mean shipment released.
+          description: Accepted to durable processing queue; does not mean shipment
+            released.
           content:
             application/json:
               schema:
@@ -217,6 +249,10 @@ paths:
         '422': *id005
         '429': *id006
         '503': *id007
+      description: ' Phân quyền theo tenant, đối tác, lô và shipment; chỉ xử lý phạm
+        vi được cấp. Khóa idempotency cùng body trả cùng receipt; khác body trả 409.
+        HTTP202 chỉ xác nhận lưu bền vững, chưa xác nhận nghiệp vụ hoàn tất hoặc hàng
+        được release.'
   /documents/manifests:
     post:
       summary: Gửi danh mục chứng từ, trạng thái và kiểm soát giấy gốc
@@ -234,7 +270,8 @@ paths:
               $ref: '#/components/schemas/Manifest'
       responses:
         '202':
-          description: Accepted to durable processing queue; does not mean shipment released.
+          description: Accepted to durable processing queue; does not mean shipment
+            released.
           content:
             application/json:
               schema:
@@ -246,6 +283,10 @@ paths:
         '422': *id005
         '429': *id006
         '503': *id007
+      description: ' Phân quyền theo tenant, đối tác, lô và shipment; chỉ xử lý phạm
+        vi được cấp. Khóa idempotency cùng body trả cùng receipt; khác body trả 409.
+        HTTP202 chỉ xác nhận lưu bền vững, chưa xác nhận nghiệp vụ hoàn tất hoặc hàng
+        được release.'
   /traceability/lots/{lot_id}:
     get:
       summary: Tra cứu đồ thị lô theo phạm vi khách hàng và quyền QA
@@ -286,12 +327,18 @@ paths:
         '422': *id005
         '429': *id006
         '503': *id007
+      description: 'Tra cứu chỉ đọc theo tenant, đối tác, lô và shipment trong phạm
+        vi được cấp. Thiết kế yêu cầu ghi nhận truy cập trong audit log. HTTP 200
+        trả đồ thị truy xuất đã lọc theo quyền; kết quả tra cứu không xác nhận hàng
+        đã được QA hoặc cơ quan quản lý cho phép release. GET không yêu cầu
+        Idempotency-Key và không tạo receipt xử lý bất đồng bộ.'
 components:
   securitySchemes:
     oauth2:
       type: oauth2
-      description: Thiết kế IdP minh họa. Integration service dùng client_credentials; quality approval yêu cầu
-        user identity được ủy quyền. Không có endpoint vận hành thật.
+      description: Thiết kế IdP minh họa. Integration service dùng client_credentials;
+        quality approval yêu cầu user identity được ủy quyền. Không có endpoint vận
+        hành thật.
       flows:
         clientCredentials:
           tokenUrl: https://identity.msf.example/oauth/token
@@ -302,14 +349,15 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
-      description: JWT người QA đã đăng nhập; role/subject kiểm chứng server-side, không chỉ đọc payload.
+      description: JWT người QA đã đăng nhập; role/subject kiểm chứng server-side,
+        không chỉ đọc payload.
   parameters:
     IdempotencyKey:
       name: Idempotency-Key
       in: header
       required: true
-      description: Khóa ổn định theo nghiệp vụ; replay cùng key và body trả cùng operation. Cùng key/body khác trả409.
-        Không tự tạo key mới khi retry.
+      description: Khóa ổn định theo nghiệp vụ; replay cùng key và body trả cùng operation.
+        Cùng key/body khác trả409. Không tự tạo key mới khi retry.
       schema:
         type: string
         description: ''
@@ -405,7 +453,8 @@ components:
           minimum: 0
         incoterm:
           type: string
-          description: Ví dụ FCA; phải có named_place và phiên bản Incoterms trong điều khoản.
+          description: Ví dụ FCA; phải có named_place và phiên bản Incoterms trong
+            điều khoản.
         named_place:
           type: string
           description: ''
@@ -445,7 +494,8 @@ components:
         added_glaze_kg:
           type: number
           minimum: 0
-          description: 'Nước mạ băng tách riêng; không cộng vào net shrimp output. Unit: kg'
+          description: 'Nước mạ băng tách riêng; không cộng vào net shrimp output.
+            Unit: kg'
         occurred_at: *id010
         location_id: *id008
         production_order_id: *id008
@@ -459,8 +509,12 @@ components:
       - occurred_at
       - location_id
       - production_order_id
-      description: Cân bằng khối lượng theo basis net shrimp đã thỏa thuận; kiểm tra yield, nước, phụ phẩm và sai
-        số cân. Đây là API MSF, không tự nhận tương đương EPCIS schema.
+      description: 'Cân bằng khối lượng theo basis net shrimp đã thỏa thuận; kiểm
+        tra yield, nước, phụ phẩm và sai số cân. Đây là API MSF, không tự nhận tương
+        đương EPCIS schema. Trong demo: 25.000 kg nguyên liệu = 20.000 kg tôm thành
+        phẩm + 4.500 kg phụ phẩm + 500 kg hao hụt. Nước mạ băng và bao bì nằm ngoài
+        cùng basis net shrimp. Cân bằng liên trường phải được server kiểm tra bằng
+        số thập phân và dung sai đã thẩm định, không chỉ dựa vào JSON Schema.'
     Shipment:
       type: object
       additionalProperties: false
@@ -498,8 +552,8 @@ components:
       - ready_at
       - product_spec_max_c
       - reefer_setpoint_c
-      description: Chỉ cho phép lô QA_RELEASED. Trong case giả định product_spec_max_c=-18 và setpoint=-20, cần
-        thẩm định.
+      description: Chỉ cho phép lô QA_RELEASED. Trong case giả định product_spec_max_c=-18
+        và setpoint=-20, cần thẩm định.
     TransportEvent:
       type: object
       additionalProperties: false
@@ -599,8 +653,11 @@ components:
       - calibration_id
       - connectivity_status
       - quality_flag
-      description: VALIDATED_SCHEMA không đồng nghĩa hàng an toàn. Nhiệt độ không khí không tự quyết định release/reject.
-        Khoảng kiểm tra sensor range theo device master.
+      description: VALIDATED_SCHEMA không đồng nghĩa hàng an toàn. Nhiệt độ không
+        khí không tự quyết định release/reject. Khoảng kiểm tra sensor range theo
+        device master. Lấy mẫu 5 phút; truyền 30 phút đường bộ/cảng, 6 giờ chặng biển
+        khi có mạng. Thiếu mẫu là UNKNOWN; gửi bù không xóa sự cố đã xảy ra. Mẫu đơn
+        lẻ không đủ kết luận vượt ngưỡng liên tục 15 phút.
     TelemetryBatch:
       type: object
       additionalProperties: false
@@ -654,8 +711,11 @@ components:
       - approver_user_id
       - decided_at
       - expected_version
-      description: Chỉ người QA được ủy quyền; approver_user_id phải khớp danh tính xác thực/ủy quyền hợp lệ. Không
-        nhận approver giả từ payload dịch vụ.
+      description: Chỉ người QA được ủy quyền; approver_user_id phải khớp danh tính
+        xác thực/ủy quyền hợp lệ. Không nhận approver giả từ payload dịch vụ. QA RELEASE
+        chỉ giải phóng kiểm soát chất lượng theo thẩm quyền; không ghi đè CBP/FDA/NOAA
+        HOLD hay quyền giao hàng của importer. Quyết định mới phải kiểm tra expected_version
+        và lưu audit bất biến.
     ManifestDocument:
       type: object
       additionalProperties: false
@@ -720,8 +780,8 @@ components:
       required:
       - shipment_id
       - documents
-      description: Không coi scan DS2031 là thay giấy gốc; LAB_COA tách MMPA_COA; prior notice acknowledgement không
-        chứng minh release.
+      description: Không coi scan DS2031 là thay giấy gốc; LAB_COA tách MMPA_COA;
+        prior notice acknowledgement không chứng minh release.
     TraceabilityGraph:
       type: object
       additionalProperties: false

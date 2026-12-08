@@ -8,7 +8,7 @@
       "name": "Đường bộ hai đầu",
       "unit": "kgCO2e/năm",
       "formula": "N_cont * km_loaded_per_cont * (1+empty_km_ratio) * diesel_l_per_km * diesel_wtw_kgco2e_per_l",
-      "base": 51609.6,
+      "base": 51609.600000000006,
       "target": 49459.2,
       "inputs": {
         "N_cont": 120,
@@ -75,8 +75,9 @@
   ],
   "total_base_kgco2e": 777849.6,
   "total_target_kgco2e": 750859.2,
-  "delta_kgco2e": 26990.4,
+  "delta_kgco2e": 26990.400000000023,
   "intensity_base_kgco2e_per_kg": 0.324104,
-  "intensity_target_kgco2e_per_kg": 0.312858,
-  "reduction_pct": 3.4698738676474252
+  "intensity_target_kgco2e_per_kg": 0.31285799999999997,
+  "reduction_pct": 3.4698738676474252,
+  "money_value_in_cba": 0
 }

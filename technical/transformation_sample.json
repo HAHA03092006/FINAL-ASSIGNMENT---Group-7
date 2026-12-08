@@ -1,0 +1,29 @@
+{
+  "transformation_id": "SIM-BATCH-001",
+  "input_lots": [
+    {
+      "lot_id": "SIM-UP-A",
+      "quantity_kg": 12000
+    },
+    {
+      "lot_id": "SIM-UP-B",
+      "quantity_kg": 13000
+    }
+  ],
+  "output_lots": [
+    {
+      "lot_id": "SIM-FG-001",
+      "quantity_kg": 12000
+    },
+    {
+      "lot_id": "SIM-FG-002",
+      "quantity_kg": 8000
+    }
+  ],
+  "byproduct_kg": 4500,
+  "waste_kg": 500,
+  "added_glaze_kg": 0,
+  "occurred_at": "2027-02-02T08:00:00Z",
+  "location_id": "SIM-VN-MSF",
+  "production_order_id": "SIM-MO-001"
+}

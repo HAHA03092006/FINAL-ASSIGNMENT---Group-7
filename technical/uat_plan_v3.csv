@@ -1,0 +1,15 @@
+﻿id,scenario,expected_result,execution_status
+U01,Giao lô QA_HOLD bằng UI và API,"Đều bị chặn; log người gọi, lý do, shipment/lot; không phát picking hoàn tất",NOT_RUN_DESIGN_ONLY
+U02,Scan sai TLC/SKU hoặc mã nguồn thiếu,Từ chối và yêu cầu sửa có bằng chứng; không tạo hồ sơ “đủ” giả,NOT_RUN_DESIGN_ONLY
+U03,FEFO với removal date khác expiry,Chọn đúng lô đủ shelf life; ETA đổi phải tái đánh giá,NOT_RUN_DESIGN_ONLY
+U04,Gửi cùng event/key hai lần,Không nhân đôi tồn/sự kiện; khác body cùng key trả conflict,NOT_RUN_DESIGN_ONLY
+U05,Event về muộn và sai thứ tự,Giữ eventTime; tái tính excursion; lateArrival và sequence gap có thể kiểm,NOT_RUN_DESIGN_ONLY
+U06,API hỏng 429/5xx hoặc schema sai,Retry có giới hạn với lỗi tạm thời; lỗi schema đưa cách ly; DLQ có owner,NOT_RUN_DESIGN_ONLY
+U07,FDA hold nhưng CBP release,3PL vẫn không giao phân phối; các trạng thái độc lập,NOT_RUN_DESIGN_ONLY
+U08,Chứng từ bị đổi sau duyệt,Version mới; kiểm tra lại phần ảnh hưởng; không dùng bản cũ làm final,NOT_RUN_DESIGN_ONLY
+U09,Buyer A yêu cầu dữ liệu buyer B,"Bị từ chối; không lộ dữ liệu qua API, export hay dashboard",NOT_RUN_DESIGN_ONLY
+U10,Mock recall từ SIM-UP-A,Truy đủ cả hai output lot và khách A/B; mass balance 25.000 kg khớp,NOT_RUN_DESIGN_ONLY
+U11,Mất mạng trên biển rồi đọc logger,Độ đầy đủ sau backfill đo được; không dùng online latency để che dữ liệu thiếu,NOT_RUN_DESIGN_ONLY
+U12,Khôi phục từ backup sạch,"RPO≤4h, RTO≤8h theo biên bản; cổng QA và audit còn hoạt động",NOT_RUN_DESIGN_ONLY
+U13,Đồng bộ release MSF–TMS–3PL,QA MSF phê duyệt disposition nội bộ; buyer/importer xác nhận lệnh giao theo thẩm quyền; mọi HOLD bên ngoài vẫn được giữ,NOT_RUN_DESIGN_ONLY
+U14,Báo cáo KPI đổi denominator,Data dictionary phát hiện khác biệt; không so kỳ không cùng phạm vi,NOT_RUN_DESIGN_ONLY

@@ -1,0 +1,83 @@
+{
+  "status": "ILLUSTRATIVE_ASSUMPTIONS_NOT_MEASURED",
+  "boundary": "Origin cold storage, loaded and empty inland road legs VN+US, ocean propulsion, ocean reefer energy, US cold storage. Excludes farms/processing/capital goods and presently unquantified refrigerant leakage or terminal energy not captured. Not full product LCA or verified ISO inventory.",
+  "denominator": "2,400,000 kg dispatched from factory in both scenarios; not saleable kilograms and no conversion from financial loss to rejected mass.",
+  "emission_factor_warning": "All numerical factors, distances, power and dwell assumptions are synthetic teaching inputs, not claimed as published GLEC defaults or current VN/US grid values. Replace with carrier/fuel/meter data and documented WTW factors before real claims. Sea propulsion factor is explicitly assumed to exclude reefer, so the separate reefer row is not double counted; if actual factor includes reefer, remove separate row.",
+  "rows": [
+    {
+      "name": "Đường bộ hai đầu",
+      "unit": "kgCO2e/năm",
+      "formula": "N_cont * km_loaded_per_cont * (1+empty_km_ratio) * diesel_l_per_km * diesel_wtw_kgco2e_per_l",
+      "base": 51609.600000000006,
+      "target": 49459.2,
+      "inputs": {
+        "N_cont": 120,
+        "km_loaded_per_cont": 350,
+        "empty_km_ratio_base": 0.2,
+        "empty_km_ratio_target": 0.15,
+        "diesel_l_per_km": 0.32,
+        "diesel_wtw_kgco2e_per_l": 3.2
+      }
+    },
+    {
+      "name": "Động lực tàu, không gồm điện reefer",
+      "unit": "kgCO2e/năm",
+      "formula": "mass_t * distance_km * assumed_ocean_wtw_kgco2e_per_tkm_excluding_reefer",
+      "base": 403200,
+      "target": 403200,
+      "inputs": {
+        "mass_t": 2400,
+        "distance_km": 14000,
+        "assumed_ocean_wtw_kgco2e_per_tkm_excluding_reefer": 0.012
+      }
+    },
+    {
+      "name": "Điện reefer trên tàu",
+      "unit": "kgCO2e/năm",
+      "formula": "N_cont * sea_days * 24 * average_kw * assumed_vessel_power_wtw_kgco2e_per_kwh",
+      "base": 234000,
+      "target": 219960,
+      "inputs": {
+        "N_cont": 120,
+        "sea_days": 25,
+        "average_kw_base": 5,
+        "average_kw_target": 4.7,
+        "assumed_vessel_power_wtw_kgco2e_per_kwh": 0.65
+      }
+    },
+    {
+      "name": "Kho xuất Việt Nam",
+      "unit": "kgCO2e/năm",
+      "formula": "mass_t * days_in_storage * kwh_per_tonne_day * assumed_vn_electricity_kgco2e_per_kwh",
+      "base": 75600,
+      "target": 64800,
+      "inputs": {
+        "mass_t": 2400,
+        "days_in_storage_base": 21,
+        "days_in_storage_target": 18,
+        "kwh_per_tonne_day": 2.5,
+        "assumed_vn_electricity_kgco2e_per_kwh": 0.6
+      }
+    },
+    {
+      "name": "Kho 3PL Hoa Kỳ",
+      "unit": "kgCO2e/năm",
+      "formula": "mass_t * days_in_storage * kwh_per_tonne_day * assumed_us_electricity_kgco2e_per_kwh",
+      "base": 13440,
+      "target": 13440,
+      "inputs": {
+        "mass_t": 2400,
+        "days_in_storage": 7,
+        "kwh_per_tonne_day": 2,
+        "assumed_us_electricity_kgco2e_per_kwh": 0.4
+      }
+    }
+  ],
+  "total_base_kgco2e": 777849.6,
+  "total_target_kgco2e": 750859.2,
+  "delta_kgco2e": 26990.400000000023,
+  "intensity_base_kgco2e_per_kg": 0.324104,
+  "intensity_target_kgco2e_per_kg": 0.31285799999999997,
+  "reduction_pct": 3.4698738676474252,
+  "money_value_in_cba": 0
+}

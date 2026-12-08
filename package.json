@@ -1,0 +1,10 @@
+{
+  "name": "msf-cold-chain-group-7",
+  "version": "4.0.0",
+  "private": true,
+  "description": "Phụ lục học thuật E-logistics Nhóm 7, dữ liệu mô phỏng",
+  "scripts": {
+    "test": "node tests/model.test.cjs && node tests/ui-events.test.cjs && node tests/navigation.test.cjs && node tests/static.test.cjs"
+  },
+  "engines": { "node": ">=18" }
+}

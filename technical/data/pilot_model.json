@@ -1,0 +1,173 @@
+{
+  "version": 4,
+  "status": "DESIGN_ONLY_NOT_RUN",
+  "currency": "million_VND",
+  "container_count": 5,
+  "tonnes_per_container": 20,
+  "quantity_tonnes": 100,
+  "weeks": 12,
+  "service_months": 3,
+  "contingency_rate": 0.1,
+  "proposed_cap": 198,
+  "budget": {
+    "low": {
+      "subtotal": 142,
+      "contingency": 14.200000000000001,
+      "total": 156.2
+    },
+    "base": {
+      "subtotal": 180,
+      "contingency": 18,
+      "total": 198
+    },
+    "high": {
+      "subtotal": 229,
+      "contingency": 22.900000000000002,
+      "total": 251.9
+    }
+  },
+  "line_items": [
+    {
+      "id": "P01",
+      "label": "Khảo sát, chuẩn hóa dữ liệu",
+      "unit": "gói",
+      "qty": 1,
+      "low": 8,
+      "base": 10,
+      "high": 12,
+      "group": "Thiết lập"
+    },
+    {
+      "id": "P02",
+      "label": "Kho, mã lô, FEFO, đơn hàng",
+      "unit": "gói",
+      "qty": 1,
+      "low": 28,
+      "base": 35,
+      "high": 45,
+      "group": "Thiết lập"
+    },
+    {
+      "id": "P03",
+      "label": "CSV/API, nhật ký cảnh báo",
+      "unit": "gói",
+      "qty": 1,
+      "low": 15,
+      "base": 20,
+      "high": 28,
+      "group": "Thiết lập"
+    },
+    {
+      "id": "P04",
+      "label": "SOP, đào tạo, kiểm thử người dùng",
+      "unit": "gói",
+      "qty": 1,
+      "low": 12,
+      "base": 15,
+      "high": 18,
+      "group": "Thiết lập"
+    },
+    {
+      "id": "P05",
+      "label": "Bộ quét mã, in nhãn và vật tư",
+      "unit": "bộ",
+      "qty": 1,
+      "low": 8,
+      "base": 10,
+      "high": 13,
+      "group": "Thiết lập"
+    },
+    {
+      "id": "P06",
+      "label": "Phần mềm, hạ tầng, sao lưu",
+      "unit": "tháng",
+      "qty": 3,
+      "low": 4,
+      "base": 5,
+      "high": 7,
+      "group": "Dịch vụ"
+    },
+    {
+      "id": "P07",
+      "label": "Hỗ trợ kỹ thuật",
+      "unit": "tháng",
+      "qty": 3,
+      "low": 8,
+      "base": 10,
+      "high": 12,
+      "group": "Dịch vụ"
+    },
+    {
+      "id": "P08",
+      "label": "Gói cảm biến truyền dữ liệu",
+      "unit": "container",
+      "qty": 5,
+      "low": 3,
+      "base": 4,
+      "high": 5,
+      "group": "Thiết bị theo lô"
+    },
+    {
+      "id": "P09",
+      "label": "Lưu nhiệt độ độc lập (2/container)",
+      "unit": "thiết bị",
+      "qty": 10,
+      "low": 0.4,
+      "base": 0.5,
+      "high": 0.7,
+      "group": "Thiết bị theo lô"
+    },
+    {
+      "id": "P10",
+      "label": "Công QA và đối soát bổ sung",
+      "unit": "ngày công",
+      "qty": 20,
+      "low": 0.8,
+      "base": 1,
+      "high": 1.2,
+      "group": "Công bổ sung"
+    }
+  ],
+  "benefit_recognized": 0,
+  "benefit_note": "Không ước tính NPV/ROI từ mẫu 5 lô; chi phí thu thập bằng chứng cho quyết định tiếp theo.",
+  "scope": [
+    "Một kho, một SKU, một tuyến, một 3PL",
+    "Mã lô, FEFO, đơn hàng và chứng từ",
+    "CSV/API tối thiểu, nhiệt độ và phân quyền QA",
+    "Một cảm biến truyền dữ liệu và hai datalogger/container"
+  ],
+  "schedule": [
+    {
+      "weeks": "1–2",
+      "task": "SOP, dữ liệu, trách nhiệm và báo giá"
+    },
+    {
+      "weeks": "3–4",
+      "task": "Cấu hình và kiểm thử trước vận hành"
+    },
+    {
+      "weeks": "5",
+      "task": "5 container khởi hành chậm nhất ngày 32"
+    },
+    {
+      "weeks": "6–11",
+      "task": "Theo dõi và nhận hàng; hành trình đến POD tối đa 45 ngày"
+    },
+    {
+      "weeks": "12",
+      "task": "Đối soát, diễn tập thu hồi, đánh giá"
+    }
+  ],
+  "gates": [
+    "Dữ liệu 5/5 lô đầy đủ và cân bằng khối lượng",
+    "Kiểm thử nạp bù, trùng sự kiện, phân quyền QA đạt và có biên bản",
+    "Diễn tập truy xuất/thu hồi trong mục tiêu 120 phút",
+    "Chi đã trả và đã cam kết không vượt trần được duyệt",
+    "Chưa đủ cơ sở phê duyệt đầu tư toàn diện chỉ từ 5 lô"
+  ],
+  "source": "Giả định lập kế hoạch của Nhóm 7, chưa có báo giá. Đơn giá gộp phải xác nhận thuế/phí và điều kiện nhà cung cấp.",
+  "excluded": "Giá trị hàng và chi phí xuất khẩu thường xuyên; lương cố định hiện có; tích hợp toàn diện Cargoo/WES/Power BI.",
+  "financial_link": "Full-rollout model remains unchanged; future appraisal must reconcile reusable assets and remaining costs.",
+  "tax_basis": "Ngân sách chi tiền trọn gói theo giả định. Cần xác nhận thuế, phí nằm trong tổng báo giá trước cam kết chi.",
+  "device_cost_basis_note": "Dự toán thiết bị thử nghiệm là 5 triệu đồng/container (4 triệu cho cảm biến truyền dữ liệu và 1 triệu cho hai thiết bị lưu độc lập), tách khỏi giả định gói vận hành dài hạn 2,5 triệu đồng/chuyến của mô hình toàn diện. Hai mức đều chưa có báo giá. Khi khảo sát nhà cung cấp phải đối chiếu cùng phạm vi thiết bị, kết nối, API, hiệu chuẩn và thu hồi, rồi cập nhật chi phí toàn diện nếu mức 2,5 triệu đồng không được xác nhận. Không mặc định nhà cung cấp có mức chiết khấu theo quy mô."
+}

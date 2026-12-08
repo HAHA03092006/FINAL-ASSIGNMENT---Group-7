@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_MSF" targetNamespace="https://msf.example/bpmn" exporter="Nhom7 design proposal" exporterVersion="1.0">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_MSF" targetNamespace="https://msf.example/bpmn" exporter="Nhom7 design proposal" exporterVersion="3.0">
   <bpmn:message id="MsgPO" name="Đơn hàng" />
   <bpmn:message id="MsgASN" name="ASN và hồ sơ" />
   <bpmn:message id="MsgCargo" name="Bàn giao hàng" />
