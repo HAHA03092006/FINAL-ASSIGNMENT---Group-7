@@ -1,0 +1,425 @@
+{
+  "metadata": {
+    "entity": "Mekong Shrimp Foods",
+    "entity_is_fictional": true,
+    "currency_unit": "triệu VND",
+    "assumption_date": "2026-12-08",
+    "tax_basis": "trước thuế",
+    "quote_status": "Tất cả giá là dự toán giả định, chưa RFQ",
+    "exclusions": [
+      "Thuế, khấu hao, lãi vay, lạm phát, residual value",
+      "Tăng doanh thu",
+      "Bồi thường bảo hiểm và claims",
+      "Giải phóng vốn lưu động và lãi vốn lưu động",
+      "Tiền carbon",
+      "Thuế nhập khẩu/AD/CVD tiết kiệm"
+    ]
+  },
+  "shared": {
+    "containers": 120,
+    "kg_per_container": 20000,
+    "cost_usd_per_kg": 6,
+    "fx_planning_vnd": 25000,
+    "baseline_loss_rate": 0.012,
+    "dd_cost_m_vnd_per_day": 2,
+    "truck_cost_m_vnd_per_container": 22,
+    "discount_rate": 0.12,
+    "contingency_rate": 0.1
+  },
+  "capex": [
+    {
+      "item": "Khảo sát quy trình và chuẩn hóa dữ liệu",
+      "amount": 150
+    },
+    {
+      "item": "Cấu hình Odoo WMS, OMS và CRM",
+      "amount": 350
+    },
+    {
+      "item": "Thiết lập Cargoo và ánh xạ nghiệp vụ",
+      "amount": 180
+    },
+    {
+      "item": "API, adapter và truy xuất theo lô",
+      "amount": 400
+    },
+    {
+      "item": "DMS, chứng từ và Power BI",
+      "amount": 180
+    },
+    {
+      "item": "Thiết bị mã vạch, máy in và mạng kho",
+      "amount": 220
+    },
+    {
+      "item": "Pilot IoT và cấu hình thu thập dữ liệu",
+      "amount": 80
+    },
+    {
+      "item": "UAT, đào tạo và hỗ trợ go-live",
+      "amount": 170
+    },
+    {
+      "item": "Đánh giá bảo mật và diễn tập khôi phục",
+      "amount": 80
+    },
+    {
+      "item": "Quản lý dự án và kiểm định dữ liệu",
+      "amount": 190
+    }
+  ],
+  "opex": [
+    {
+      "item": "Odoo Enterprise Custom",
+      "quantity": 20,
+      "unit_cost": 0.75,
+      "frequency": 12,
+      "annual_cost": 180,
+      "definition": "seat × triệu đồng/seat/tháng × tháng"
+    },
+    {
+      "item": "Cargoo TMS",
+      "quantity": 1,
+      "unit_cost": 240,
+      "frequency": 1,
+      "annual_cost": 240,
+      "definition": "gói/năm, chờ RFQ"
+    },
+    {
+      "item": "Tive và logger thụ động",
+      "quantity": 120,
+      "unit_cost": 2.5,
+      "frequency": 1,
+      "annual_cost": 300,
+      "definition": "chuyến × giá gói: thiết bị, SIM, API, thu hồi"
+    },
+    {
+      "item": "Power BI",
+      "quantity": 4,
+      "unit_cost": 0.35,
+      "frequency": 12,
+      "annual_cost": 16.8,
+      "definition": "seat × triệu đồng/seat/tháng × tháng"
+    },
+    {
+      "item": "Cloud, API, DB, logging và backup",
+      "quantity": 1,
+      "unit_cost": 8,
+      "frequency": 12,
+      "annual_cost": 96,
+      "definition": "gói × triệu đồng/tháng × tháng"
+    },
+    {
+      "item": "Bảo trì adapter và hỗ trợ tích hợp",
+      "quantity": 1,
+      "unit_cost": 120,
+      "frequency": 1,
+      "annual_cost": 120,
+      "definition": "gói/năm"
+    },
+    {
+      "item": "Đào tạo nhắc lại, hiệu chuẩn và rà soát",
+      "quantity": 1,
+      "unit_cost": 60,
+      "frequency": 1,
+      "annual_cost": 60,
+      "definition": "gói/năm"
+    }
+  ],
+  "scenarios": {
+    "Cơ sở": {
+      "loss_target": 0.007,
+      "dd_days_saved": 1.2,
+      "labor_saved": 150,
+      "truck_saving_rate": 0.04,
+      "docs_saved": 96,
+      "ramp_y1": 0.6,
+      "investment_multiplier": 1,
+      "opex_multiplier": 1
+    },
+    "Thận trọng": {
+      "loss_target": 0.01,
+      "dd_days_saved": 0.6,
+      "labor_saved": 75,
+      "truck_saving_rate": 0.02,
+      "docs_saved": 48,
+      "ramp_y1": 0.4,
+      "investment_multiplier": 1.2,
+      "opex_multiplier": 1.15
+    },
+    "Thuận lợi": {
+      "loss_target": 0.005,
+      "dd_days_saved": 1.5,
+      "labor_saved": 180,
+      "truck_saving_rate": 0.05,
+      "docs_saved": 120,
+      "ramp_y1": 0.8,
+      "investment_multiplier": 1,
+      "opex_multiplier": 1.05
+    }
+  },
+  "results": {
+    "Cơ sở": {
+      "cargo_value": 360000,
+      "quantity_kg": 2400000,
+      "investment": 2200,
+      "opex": 1012.8,
+      "benefits": {
+        "avoided_loss": 1800,
+        "detention_demurrage": 288,
+        "avoidable_overtime": 150,
+        "road_freight": 105.6,
+        "documents_courier": 96
+      },
+      "gross_saving": 2439.6,
+      "net_steady": 1426.8,
+      "cf": [
+        -2200,
+        450.96,
+        1426.8,
+        1426.8,
+        1426.8,
+        1426.8
+      ],
+      "cumulative": [
+        -2200,
+        -1749.04,
+        -322.24,
+        1104.56,
+        2531.36,
+        3958.16
+      ],
+      "npv3": 355.64713921282737,
+      "npv5": 2072.0089712201375,
+      "roi3": 0.5020727272727272,
+      "roi5": 1.7991636363636363,
+      "payback_years": 2.2258480515839643,
+      "tco3": 5238.4,
+      "tco5": 7264,
+      "cumulative_benefit3": 6342.96,
+      "cumulative_benefit5": 11222.16
+    },
+    "Thận trọng": {
+      "cargo_value": 360000,
+      "quantity_kg": 2400000,
+      "investment": 2640,
+      "opex": 1164.72,
+      "benefits": {
+        "avoided_loss": 720,
+        "detention_demurrage": 144,
+        "avoidable_overtime": 75,
+        "road_freight": 52.8,
+        "documents_courier": 48
+      },
+      "gross_saving": 1039.8,
+      "net_steady": -124.92,
+      "cf": [
+        -2640,
+        -748.8,
+        -124.92,
+        -124.92,
+        -124.92,
+        -124.92
+      ],
+      "cumulative": [
+        -2640,
+        -3388.8,
+        -3513.72,
+        -3638.64,
+        -3763.56,
+        -3888.48
+      ],
+      "npv3": -3497.072476311953,
+      "npv5": -3647.3443574826515,
+      "roi3": -1.378272727272727,
+      "roi5": -1.4729090909090905,
+      "payback_years": null,
+      "tco3": 6134.16,
+      "tco5": 8463.6,
+      "cumulative_benefit3": 2495.52,
+      "cumulative_benefit5": 4575.12
+    },
+    "Thuận lợi": {
+      "cargo_value": 360000,
+      "quantity_kg": 2400000,
+      "investment": 2200,
+      "opex": 1063.44,
+      "benefits": {
+        "avoided_loss": 2520,
+        "detention_demurrage": 360,
+        "avoidable_overtime": 180,
+        "road_freight": 132,
+        "documents_courier": 120
+      },
+      "gross_saving": 3312,
+      "net_steady": 2248.56,
+      "cf": [
+        -2200,
+        1586.16,
+        2248.56,
+        2248.56,
+        2248.56,
+        2248.56
+      ],
+      "cumulative": [
+        -2200,
+        -613.84,
+        1634.72,
+        3883.28,
+        6131.84,
+        8380.4
+      ],
+      "npv3": 2609.2331450437314,
+      "npv5": 5314.127006116311,
+      "roi3": 1.765127272727273,
+      "roi5": 3.809272727272727,
+      "payback_years": 1.2729924929732805,
+      "tco3": 5390.32,
+      "tco5": 7517.2,
+      "cumulative_benefit3": 9273.6,
+      "cumulative_benefit5": 15897.6
+    }
+  },
+  "sensitivity_loss": [
+    {
+      "loss_target": 0.011,
+      "net_steady": -13.2,
+      "npv3": -2588.704172740524,
+      "npv5": -2604.5830458709524,
+      "payback_years": null
+    },
+    {
+      "loss_target": 0.01,
+      "net_steady": 346.8,
+      "npv3": -1852.6163447521867,
+      "npv5": -1435.4350415981812,
+      "payback_years": null
+    },
+    {
+      "loss_target": 0.009,
+      "net_steady": 706.8,
+      "npv3": -1116.5285167638483,
+      "npv5": -266.2870373254076,
+      "payback_years": 4.085795132993774
+    },
+    {
+      "loss_target": 0.008,
+      "net_steady": 1066.8,
+      "npv3": -380.4406887755106,
+      "npv5": 902.8609669473648,
+      "payback_years": 2.841994750656168
+    },
+    {
+      "loss_target": 0.007,
+      "net_steady": 1426.8,
+      "npv3": 355.64713921282737,
+      "npv5": 2072.0089712201375,
+      "payback_years": 2.2258480515839643
+    },
+    {
+      "loss_target": 0.006,
+      "net_steady": 1786.8,
+      "npv3": 1091.7349672011655,
+      "npv5": 3241.1569754929105,
+      "payback_years": 1.8579807477053951
+    },
+    {
+      "loss_target": 0.005,
+      "net_steady": 2146.8,
+      "npv3": 1827.822795189504,
+      "npv5": 4410.304979765684,
+      "payback_years": 1.6134898453512205
+    }
+  ],
+  "sensitivities_other": {
+    "iot_plus50_npv3": -4.627551020408589,
+    "iot_plus50_net_steady": 1276.8
+  },
+  "breakeven": {
+    "operating_loss_target": 0.010963333333333334,
+    "npv3_loss_target": 0.0074831585657173265
+  },
+  "carbon": {
+    "status": "ILLUSTRATIVE_ASSUMPTIONS_NOT_MEASURED",
+    "boundary": "Origin cold storage, loaded and empty inland road legs VN+US, ocean propulsion, ocean reefer energy, US cold storage. Excludes farms/processing/capital goods and presently unquantified refrigerant leakage or terminal energy not captured. Not full product LCA or verified ISO inventory.",
+    "denominator": "2,400,000 kg dispatched from factory in both scenarios; not saleable kilograms and no conversion from financial loss to rejected mass.",
+    "emission_factor_warning": "All numerical factors, distances, power and dwell assumptions are synthetic teaching inputs, not claimed as published GLEC defaults or current VN/US grid values. Replace with carrier/fuel/meter data and documented WTW factors before real claims. Sea propulsion factor is explicitly assumed to exclude reefer, so the separate reefer row is not double counted; if actual factor includes reefer, remove separate row.",
+    "rows": [
+      {
+        "name": "Đường bộ hai đầu",
+        "unit": "kgCO2e/năm",
+        "formula": "N_cont * km_loaded_per_cont * (1+empty_km_ratio) * diesel_l_per_km * diesel_wtw_kgco2e_per_l",
+        "base": 51609.6,
+        "target": 49459.2,
+        "inputs": {
+          "N_cont": 120,
+          "km_loaded_per_cont": 350,
+          "empty_km_ratio_base": 0.2,
+          "empty_km_ratio_target": 0.15,
+          "diesel_l_per_km": 0.32,
+          "diesel_wtw_kgco2e_per_l": 3.2
+        }
+      },
+      {
+        "name": "Động lực tàu, không gồm điện reefer",
+        "unit": "kgCO2e/năm",
+        "formula": "mass_t * distance_km * assumed_ocean_wtw_kgco2e_per_tkm_excluding_reefer",
+        "base": 403200,
+        "target": 403200,
+        "inputs": {
+          "mass_t": 2400,
+          "distance_km": 14000,
+          "assumed_ocean_wtw_kgco2e_per_tkm_excluding_reefer": 0.012
+        }
+      },
+      {
+        "name": "Điện reefer trên tàu",
+        "unit": "kgCO2e/năm",
+        "formula": "N_cont * sea_days * 24 * average_kw * assumed_vessel_power_wtw_kgco2e_per_kwh",
+        "base": 234000,
+        "target": 219960,
+        "inputs": {
+          "N_cont": 120,
+          "sea_days": 25,
+          "average_kw_base": 5,
+          "average_kw_target": 4.7,
+          "assumed_vessel_power_wtw_kgco2e_per_kwh": 0.65
+        }
+      },
+      {
+        "name": "Kho xuất Việt Nam",
+        "unit": "kgCO2e/năm",
+        "formula": "mass_t * days_in_storage * kwh_per_tonne_day * assumed_vn_electricity_kgco2e_per_kwh",
+        "base": 75600,
+        "target": 64800,
+        "inputs": {
+          "mass_t": 2400,
+          "days_in_storage_base": 21,
+          "days_in_storage_target": 18,
+          "kwh_per_tonne_day": 2.5,
+          "assumed_vn_electricity_kgco2e_per_kwh": 0.6
+        }
+      },
+      {
+        "name": "Kho 3PL Hoa Kỳ",
+        "unit": "kgCO2e/năm",
+        "formula": "mass_t * days_in_storage * kwh_per_tonne_day * assumed_us_electricity_kgco2e_per_kwh",
+        "base": 13440,
+        "target": 13440,
+        "inputs": {
+          "mass_t": 2400,
+          "days_in_storage": 7,
+          "kwh_per_tonne_day": 2,
+          "assumed_us_electricity_kgco2e_per_kwh": 0.4
+        }
+      }
+    ],
+    "total_base_kgco2e": 777849.6,
+    "total_target_kgco2e": 750859.2,
+    "delta_kgco2e": 26990.4,
+    "intensity_base_kgco2e_per_kg": 0.324104,
+    "intensity_target_kgco2e_per_kg": 0.312858,
+    "reduction_pct": 3.4698738676474252,
+    "money_value_in_cba": 0
+  }
+}

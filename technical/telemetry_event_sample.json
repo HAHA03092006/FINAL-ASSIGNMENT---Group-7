@@ -1,0 +1,16 @@
+{
+  "event_id": "evt-demo-001",
+  "schema_version": "1.0",
+  "source_system": "tive-adapter",
+  "shipment_id": "MSF-US-2027-001",
+  "sensor_id": "DEMO-SENSOR-001",
+  "sequence": 1842,
+  "observed_at": "2027-02-10T08:15:00Z",
+  "received_at": "2027-02-10T12:20:00Z",
+  "measurement_type": "container_air",
+  "temperature_c": -17.4,
+  "unit": "CEL",
+  "calibration_id": "CAL-DEMO-001",
+  "connectivity_status": "BACKFILLED",
+  "quality_flag": "VALIDATED_SCHEMA"
+}

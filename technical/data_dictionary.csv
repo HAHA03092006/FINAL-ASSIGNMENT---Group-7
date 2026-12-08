@@ -1,0 +1,38 @@
+entity,field,data_type,unit,required,system_of_record,validation_rule,example
+order,order_id,string,—,yes,Odoo,Duy nhất; không đổi sau phát hành,MSF-PO-DEMO-001
+order,buyer_po,string,—,yes,Odoo,Khóa PO khách; dùng cùng version cho idempotency,BUYER-PO-DEMO
+order,min_remaining_days,integer,days,yes,Odoo,Điều kiện hợp đồng; ví dụ180 là giả định,180
+product,sku,string,—,yes,Odoo,Mã nội bộ; GTIN riêng khi được cấp hợp lệ,MSF-SHR-PD-IQF-2KG
+product,gtin,string,—,conditional,Odoo,GS1 hợp lệ; không dùng số giả như mã đăng ký,
+lot,lot_id,string,—,yes,Odoo,Duy nhất; ánh xạ TLC,MSF-20270115-A
+lot,tlc,string,—,conditional,Odoo,Theo CTE và pháp luật; không tạo mới ở mọi giao nhận,
+lot,tlc_source_reference,string,—,conditional,Odoo,Tham chiếu nơi cấp TLC có thể truy cập khi có quyền,
+lot,farm_id,string,—,yes,Odoo,Liên kết farm/ao và hồ sơ thu hoạch; không dùng dữ liệu không xác minh,FARM-DEMO-001
+lot,harvest_date,date,date,yes,Odoo,Không sau ngày chế biến,2027-01-14
+lot,expiry_date,date,date,yes,Odoo,"Theo shelf-life đã thẩm định, không tự gán24tháng",
+lot,qa_status,enum,—,yes,Odoo,HOLD/RELEASE/REWORK/REJECT; chỉ QA duyệt,HOLD
+lot,quantity_kg,decimal,kg net shrimp,yes,Odoo,Không âm; phân biệt nước mạ băng và gross weight,20000
+transformation,input_lots,array,kg,yes,Odoo,Liên kết nhiều-nhiều; cân bằng kg nguyên liệu/phụ phẩm,
+transformation,added_glaze_kg,decimal,kg,yes,Odoo,Tách khỏi net shrimp; không che thiếu yield,0
+shipment,shipment_id,string,—,yes,Cargoo + MSF mapping,Một khóa MSF xuyên hệ thống,MSF-US-2027-001
+shipment,container_id,string,—,conditional,Cargoo,Theo booking; xác minh check digit/type theo carrier,
+shipment,reefer_setpoint_c,decimal,°C,yes,Cargoo,Cấu hình đề xuất cần thẩm định; không phải nhiệt độ tâm,-20
+shipment,product_spec_max_c,decimal,°C,yes,Odoo/QA,Specification đề xuất; phương pháp đo được QA phê duyệt,-18
+event,event_id,string,—,yes,source system,Unique source+event_id; append-only,evt-demo-001
+event,occurred_at,datetime,UTC,yes,source system,Thời điểm nghiệp vụ xảy ra; giữ khi event đến trễ,2027-02-10T08:15:00Z
+telemetry,sensor_id,string,—,yes,device registry,"Gắn shipment, vị trí, calibration và active interval",DEMO-SENSOR-001
+telemetry,sequence,integer,count,yes,device source,Chống trùng cùng sensor+sequence+observed_at,1842
+telemetry,observed_at,datetime,UTC,yes,device source,"Để tính duration, không thay bằng received_at",2027-02-10T08:15:00Z
+telemetry,received_at,datetime,UTC,yes,MSF hub,Để đo độ trễ và SLA phản hồi vận hành,2027-02-10T12:20:00Z
+telemetry,measurement_type,enum,—,yes,device registry,container_air/product_simulant/product_probe,container_air
+telemetry,temperature_c,decimal,°C,yes,device source,Không tự suy chất lượng sản phẩm từ một giá trị khí,-17.4
+telemetry,quality_flag,enum,—,yes,MSF hub,VALIDATED_SCHEMA không đồng nghĩa an toàn thực phẩm,VALIDATED_SCHEMA
+telemetry,calibration_id,string,—,yes,QA/device registry,"Còn hiệu lực, khớp sensor/measurement range",CAL-DEMO-001
+document,document_id,string,—,yes,Odoo Documents,Có version; không ghi đè bản đã duyệt,DOC-DEMO-001
+document,sha256,string,hash,yes,DMS archive,Hash nội dung; không tự thay chữ ký/giấy gốc,
+document,original_tracking_reference,string,—,conditional,DMS original register,"DS2031 giấy gốc: người giữ, dispatch, nhận",
+document,lab_coa_id,string,—,conditional,QA/DMS,COA phòng lab; không phải NOAA COA,
+document,mmpa_admissibility_id,string,—,conditional,Broker/DMS,Chỉ áp dụng theo COO/HTS/yêu cầu NOAA hiện hành,
+quality,approver_user_id,string,—,yes,Identity+QA,Phải khớp danh tính được ủy quyền; không tin payload đơn thuần,QA-DEMO-001
+quality,expected_version,integer,count,yes,Odoo,Khóa lạc quan để chặn quyết định ghi đè,1
+carbon,emission_factor_scope,string,—,yes,analytics input register,WTW/TTW; có/không bao gồm reefer; nguồn/năm/vùng,ILLUSTRATIVE_ONLY
