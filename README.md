@@ -73,6 +73,8 @@ node tests/static.test.cjs
 
 Kiểm tra mô hình đối chiếu với dữ liệu nguồn đầy đủ; kiểm tra giao diện dùng DOM mô phỏng để xác nhận sự kiện, tìm kiếm, menu và phân nhánh. Kiểm tra tĩnh rà liên kết, ID, công thức, chú thích và chín cặp màu chữ/nền. Các kiểm tra này không tự chứng minh tuân thủ toàn bộ WCAG hoặc thay việc mở trang trên trình duyệt thật.
 
+Trang phát triển [`tests/responsive-preview.html`](tests/responsive-preview.html) đặt website thật trong iframe cố định 360/768/1280 px, cho phép chuyển giữa tổng quan và báo cáo, đồng thời hiển thị viewport và scrollWidth để kiểm tra cuộn ngang. Mở cùng website qua HTTP hoặc GitHub Pages. Đây là kiểm tra viewport bằng trình duyệt, chưa thay cho thử trên thiết bị cảm ứng thật.
+
 Đối chiếu trên trình duyệt: mở ở 360 px, 768 px và 1440 px; thử Tab/Shift+Tab/Enter/Esc, menu di động, tra cứu không dấu, ba kịch bản, bốn nhánh chuỗi lạnh và tải tài liệu. Xác nhận không cuộn ngang toàn trang; bảng lớn được phép cuộn trong khung riêng. Trạng thái kiểm tra thực tế cần ghi theo lần chạy, không suy từ mã nguồn.
 
 ## Triển khai GitHub Pages

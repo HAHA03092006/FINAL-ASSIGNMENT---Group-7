@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Kiểm tra responsive · MSF V4</title>
+  <style>
+    :root{font:16px/1.5 Arial,sans-serif;color:#21383f;background:#f4f6f2}
+    *{box-sizing:border-box}body{margin:0;padding:24px}main{max-width:1400px;margin:auto}
+    h1{font-size:28px;line-height:1.2;color:#102f3c;margin:10px 0 14px}p{margin:0 0 18px}
+    a{color:#086b66;text-underline-offset:3px}.tag{display:inline-block;padding:4px 8px;background:#102f3c;color:white;font-size:12px;letter-spacing:.7px;border-radius:4px}
+    .controls{display:flex;align-items:end;gap:18px;flex-wrap:wrap;padding:20px;border:1px solid #b7cec5;border-radius:8px;background:white;margin:22px 0 16px}
+    label{display:flex;flex-direction:column;gap:7px;font-weight:700;font-size:14px}
+    select,button{font:inherit;min-height:44px;border:1px solid #6f8b7e;border-radius:5px;padding:10px 14px;background:white;color:#102f3c}
+    button{cursor:pointer;background:#086b66;color:white;border-color:#086b66;font-weight:700}button:hover{background:#075b57}
+    button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ac4a06;outline-offset:4px}
+    .status{background:white;border:1px solid #b7cec5;border-left:4px solid #086b66;border-radius:5px;padding:14px 18px;margin-bottom:12px}
+    .status[data-state=overflow],.status[data-state=error]{border-left-color:#923b29}.status strong{display:block;margin-bottom:4px;color:#102f3c}.status small{color:#52686e}
+    .stage{width:100%;overflow:auto;border:1px solid #8ca99a;border-radius:5px;background:#dce5df;padding:16px}
+    #previewFrame{display:block;width:360px;min-width:360px;max-width:none;height:820px;border:0;background:white}
+    .note{font-size:14px;color:#52686e;margin-top:14px;max-width:1050px}
+    @media(max-width:600px){body{padding:16px}.controls{padding:16px;gap:14px}.controls label{width:100%}.controls button{width:100%}.stage{padding:10px}}
+  </style>
+</head>
+<body>
+<main>
+  <span class="tag">TRANG KIỂM TRA DÀNH CHO PHÁT TRIỂN</span>
+  <h1>Kiểm tra bố cục theo chiều rộng</h1>
+  <p>Khung bên dưới tải website thật bằng tài nguyên cục bộ. Chiều rộng iframe được giữ đúng theo lựa chọn để kiểm tra CSS responsive, kể cả khi màn hình ngoài rộng hơn hoặc hẹp hơn.</p>
+  <div class="controls">
+    <label for="widthSelect">Chiều rộng viewport
+      <select id="widthSelect"><option value="360">360 px · Điện thoại</option><option value="768">768 px · Máy tính bảng</option><option value="1280">1280 px · Máy tính</option></select>
+    </label>
+    <label for="routeSelect">Trang cần kiểm tra
+      <select id="routeSelect"><option value="home">Trang tổng quan</option><option value="research">Báo cáo nghiên cứu</option></select>
+    </label>
+    <button id="measureButton" type="button">Đọc lại kích thước</button>
+    <a href="../index.html">Mở website ngoài khung ↗</a>
+  </div>
+  <div id="measurement" class="status" role="status" aria-live="polite" data-state="loading">
+    <strong id="measurementTitle">Đang tải khung 360 px…</strong>
+    <span id="measurementDetails">Chờ sự kiện tải trang để đọc kích thước.</span><br>
+    <small>Viewport là chiều rộng thực của cửa sổ trong iframe; trang rộng hơn viewport cho thấy có cuộn ngang toàn trang.</small>
+  </div>
+  <div class="stage" tabindex="0" role="region" aria-label="Khung kiểm tra, cuộn ngang vùng ngoài nếu màn hình hẹp">
+    <iframe id="previewFrame" title="Website MSF trong khung kiểm tra responsive" src="../index.html" width="360" height="820"></iframe>
+  </div>
+  <p class="note">Cuộn ngang trong vùng màu xám khi chọn khung lớn hơn màn hình ngoài là hành vi dự kiến của trang kiểm tra. Điều cần kiểm tra là website bên trong iframe. Bảng dữ liệu rộng được phép cuộn trong khung bảng riêng. Công cụ này kiểm tra bố cục theo viewport; không thay thiết bị cảm ứng thật, kiểm thử trình duyệt khác hoặc đánh giá toàn bộ WCAG.</p>
+</main>
+<script>
+(()=>{'use strict';
+  const frame=document.getElementById('previewFrame'),widthSelect=document.getElementById('widthSelect'),routeSelect=document.getElementById('routeSelect'),status=document.getElementById('measurement'),title=document.getElementById('measurementTitle'),details=document.getElementById('measurementDetails');
+  const allowedWidths=new Set([360,768,1280]),routes={home:'../index.html',research:'../research.html'};
+  let selectedWidth=360,resizeTimer,loaded=false;
+  function measure(){
+    if(!loaded)return;
+    try{
+      const view=frame.contentWindow,doc=frame.contentDocument;
+      if(!view||!doc||!doc.body)throw new Error('Khung chưa tải xong.');
+      const viewport=view.innerWidth,layoutWidth=doc.documentElement.clientWidth,documentWidth=doc.documentElement.scrollWidth,bodyWidth=doc.body.scrollWidth,contentWidth=Math.max(documentWidth,bodyWidth),overflow=Math.max(0,contentWidth-layoutWidth);
+      status.dataset.state=overflow>1?'overflow':'ok';
+      title.textContent=overflow>1?'Có cuộn ngang toàn trang cần kiểm tra':'Không phát hiện cuộn ngang toàn trang';
+      details.textContent=`Đã chọn: ${selectedWidth} px · Viewport thực: ${viewport} px · clientWidth: ${layoutWidth} px · document.scrollWidth: ${documentWidth} px · body.scrollWidth: ${bodyWidth} px · Phần vượt: ${overflow} px · Chiều cao khung: 820 px.`;
+    }catch(error){status.dataset.state='error';title.textContent='Chưa đọc được kích thước khung';details.textContent='Hãy mở trang kiểm tra cùng website qua HTTP hoặc GitHub Pages, chờ tải xong rồi bấm “Đọc lại kích thước”.';}
+  }
+  function applyWidth(){const width=Number(widthSelect.value);if(!allowedWidths.has(width))return;selectedWidth=width;frame.style.width=width+'px';frame.style.minWidth=width+'px';frame.setAttribute('width',String(width));requestAnimationFrame(()=>requestAnimationFrame(measure));}
+  widthSelect.addEventListener('change',applyWidth);
+  routeSelect.addEventListener('change',()=>{const route=routes[routeSelect.value];if(!route)return;loaded=false;status.dataset.state='loading';title.textContent=`Đang tải khung ${selectedWidth} px…`;details.textContent='Chờ sự kiện tải trang để đọc kích thước.';frame.src=route;});
+  frame.addEventListener('load',()=>{loaded=true;measure();try{frame.contentWindow.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(measure,100);});}catch(error){/* The visible status explains an inaccessible origin. */}});
+  document.getElementById('measureButton').addEventListener('click',measure);
+  window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(measure,100);});
+  applyWidth();
+})();
+</script>
+</body>
+</html>
