@@ -67,3 +67,40 @@ html{scroll-padding-top:0}.section,main{scroll-margin-top:110px}@media(max-width
 @media(max-width:900px){.appendix-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.appendix-intro-row{align-items:flex-start}.appendix-intro h1{font-size:39px}.appendix-lead{font-size:16px}.appendix-pdf{font-size:14px;gap:16px;margin-top:25px}.desktop-break{display:none}.appendix-more-box{padding:26px}.appendix-more h2{font-size:22px}.appendix-more .button{font-size:14px}.appendix-footer>.container{flex-wrap:wrap;gap:10px}.appendix-footer p{display:flex;align-items:center;padding:0}.appendix-footer p span{margin:0}.appendix-footer nav{gap:24px}}
 @media(max-width:650px){.appendix-intro{padding:22px 0 24px}.appendix-intro .breadcrumbs{margin-bottom:20px;font-size:11px}.appendix-intro .eyebrow{font-size:10px}.appendix-intro-row{display:block}.appendix-intro h1{font-size:37px;letter-spacing:-1.2px;line-height:1.18;margin-bottom:14px}.appendix-lead{font-size:16px}.appendix-pdf{margin-top:20px;width:100%;justify-content:space-between;font-size:15px}.appendix-directory{padding:22px 0 24px;scroll-margin-top:150px}.appendix-grid{grid-template-columns:1fr;gap:14px}.appendix-card{padding:21px;min-height:0}.appendix-card-top{margin-bottom:14px}.appendix-card h2{font-size:22px;margin-bottom:9px}.appendix-card p{margin-bottom:17px;max-width:none}.appendix-card-bottom{padding-top:12px}.appendix-more{padding-bottom:24px}.appendix-more-box{display:block;padding:24px 22px}.appendix-more h2{font-size:23px}.appendix-more .button{margin-top:22px;width:100%;justify-content:space-between;font-size:15px}.appendix-footer{padding-block:20px}.appendix-footer>.container{display:block}.appendix-footer p{display:block;font-size:10px}.appendix-footer p span{margin-top:5px}.appendix-footer nav{margin-top:12px;gap:0 18px}.appendix-footer a{font-size:13px}}
 @media print{.appendix-intro{padding:0 0 18px}.appendix-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.appendix-card{break-inside:avoid;box-shadow:none}.appendix-pdf,.appendix-more{display:none}.appendix-card h2{font-size:18px}.appendix-card p{font-size:12px}.appendix-directory{padding-top:20px}.appendix-card-bottom{font-size:11px}}
+
+/* Typography and reading rhythm */
+body{font-family:Arial,"Helvetica Neue",Helvetica,"Liberation Sans","Noto Sans",sans-serif;line-height:1.6}
+h1,h2,h3,h4{font-family:inherit;font-weight:700;font-synthesis:none;font-kerning:normal;letter-spacing:normal;text-shadow:none;overflow-wrap:break-word}
+:is(h1,h2,h3,h4) :is(strong,b){font-weight:inherit}
+.primary-nav a[aria-current=page]{color:var(--teal)}
+.primary-nav a[aria-current=page]:after{right:0}
+.appendix-intro-row{display:block}
+.appendix-intro h1{font-weight:700;line-height:1.25;letter-spacing:-.35px;margin-bottom:16px}
+.appendix-lead{line-height:1.65;max-width:760px}
+.appendix-card h2,.appendix-more h2{font-weight:700;letter-spacing:normal;line-height:1.35}
+.appendix-card p{line-height:1.6}
+.hero h1{font-weight:700;letter-spacing:-.6px;line-height:1.2}
+.section h2{font-weight:700;letter-spacing:normal;line-height:1.3}
+.section h3{font-weight:700;letter-spacing:normal;line-height:1.4}
+.report-body h1{font-weight:700;letter-spacing:normal;line-height:1.32;margin-bottom:22px}
+.report-body h2{font-weight:700;font-size:clamp(23px,2.2vw,27px);line-height:1.42;letter-spacing:normal;margin:44px 0 18px;padding-top:24px}
+.report-body h3{font-weight:700;font-size:clamp(19px,1.7vw,22px);line-height:1.42;letter-spacing:normal;margin:30px 0 14px}
+.report-body h4{font-weight:700;line-height:1.45;margin:25px 0 12px}
+.report-body p{line-height:1.65;margin:0 0 17px}
+.report-body td p,.report-body th p{line-height:1.5;margin-bottom:7px}
+.report-body td p:last-child,.report-body th p:last-child{margin-bottom:0}
+.report-body .report-figure{margin:26px auto 20px}
+.report-body .caption{line-height:1.55;margin:8px 0 20px}
+.report-contents h2{font-size:19px;margin:0 0 14px;padding:0;border:0}
+#controls .controls-followup{margin-top:32px}
+@media(max-width:760px){
+ .appendix-intro h1{font-size:clamp(30px,7vw,39px);line-height:1.28}
+ .hero h1{font-size:clamp(32px,7vw,46px)}
+ .report-body h1{font-size:clamp(25px,5vw,30px);line-height:1.36}
+ .report-body h2{font-size:23px;line-height:1.42;margin:34px 0 16px;padding-top:20px}
+ .report-body h3{font-size:19px;margin:25px 0 12px}
+ .report-body h4{font-size:17px;line-height:1.45}
+ .report-contents h2{font-size:18px;margin:0 0 12px;padding:0;border:0}
+ #controls .controls-followup{margin-top:24px}
+}
+@media print{.report-body p{font-size:11pt}.report-body td p,.report-body th p{font-size:9pt}.report-body h2{font-size:16pt}.report-body h3{font-size:13pt}.report-body h4{font-size:12pt}}
